@@ -304,9 +304,44 @@ button{cursor:pointer}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.lock{overflow:hidden}
 
+/* ---------- languages, drafts, stock, gallery, checkout ---------- */
+.langs{display:flex;gap:2px;font-size:10px;letter-spacing:.06em}
+.langs button{padding:2px 5px;opacity:.5;transition:opacity .25s}
+.langs button:hover,.langs button.on{opacity:1}
+.langs button.on{text-decoration:underline;text-underline-offset:4px}
+.langs.big{gap:16px;font-size:12px;margin-bottom:18px}.langs.big button{padding:0}
+.draftbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:46;display:flex;gap:14px;align-items:center;background:var(--accent);color:#fff;padding:9px 16px;border-radius:20px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.draftbar a{text-decoration:underline;text-underline-offset:3px}
+.draftbar[hidden]{display:none}
+.price s{color:var(--mut);margin-right:4px}
+.card.sold .card-media .media{filter:grayscale(.6);opacity:.7}
+.card.sold .tag{background:var(--fg);color:var(--bg)}
+.qv-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
+.qv-dots button{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:transform .25s}
+.qv-dots button.on{background:#fff;transform:scale(1.3)}
+.qv-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--fg);opacity:0;transition:opacity .3s}
+.qv-arr.l{left:12px}.qv-arr.r{right:12px}
+.qv-media:hover .qv-arr{opacity:.9}
+@media (hover:none){.qv-arr{opacity:.9}}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.spec dt{font-size:10px;letter-spacing:.1em;color:var(--mut)}.spec dd{font-size:12px;margin-top:3px}
+.low{font-size:11px;letter-spacing:.06em;color:var(--accent)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.co{display:none;flex:1;overflow:auto;padding:22px var(--pad) 28px;flex-direction:column;gap:18px}
+.bag.co-on .bag-list,.bag.co-on .bag-foot{display:none}
+.bag.co-on .co{display:flex}
+.co .display{font-size:30px}
+.co-back{align-self:flex-start;font-size:10px;letter-spacing:.08em;color:var(--mut)}.co-back::before{content:"← "}
+.co-sum{border-top:1px solid var(--line);font-size:11px;letter-spacing:.04em}
+.co-sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.co-sum .tot{font-weight:500}.co-sum .ref{color:var(--mut)}
+.co-btns{display:grid;gap:8px}
+.field.err span{color:#b3261e}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .hlink{display:none}
+  .hdr-r .langs{display:none}
   .hdr::before{height:60px}
   .bar{display:grid;grid-template-columns:1fr auto;gap:14px}
   .filters{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}
@@ -328,3 +363,4 @@ body.lock{overflow:hidden}
   .views button[data-cols="1"]{display:flex}.views button:nth-child(n+3){display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.field input:focus-visible{outline:none;border-bottom-width:2px}

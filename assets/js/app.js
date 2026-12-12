@@ -9,16 +9,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const TONES = {sand:['#ebe4d8','#7d6c55'],clay:['#d8c8b1','#5e4c36'],turq:['#2c6b6e','#d9eae5'],lapis:['#1b2a4a','#d9c79a'],ink:['#151515','#c9b68c'],ivory:['#f4efe7','#9a876b'],rose:['#e8d6cf','#7f5244']};
 const ALT = {sand:'clay',clay:'sand',ivory:'sand',rose:'ivory',turq:'lapis',lapis:'ink',ink:'lapis'};
 const GEM = {turq:'#3f8f8c',lapis:'#2a4b8d',coral:'#b6533f',gold:'#c9a45c',pearl:'#efe9de'};
-const PRODUCTS = [
-  {id:'p1',name:'Sitora Star Ring',cat:'rings',type:'ring',price:85,tone:'sand',gem:'turq',tag:'NEW',sizes:['15','16','17','18','19'],desc:'Sterling silver band crowned with an eight-point star set with turquoise.'},
-  {id:'p2',name:'Oy Crescent Earrings',cat:'earrings',type:'earrings',price:120,tone:'ivory',gem:'lapis',tag:'BESTSELLER',desc:'Crescent moons in hammered silver with a lapis star drop.'},
-  {id:'p3',name:'Moon & Star Pendant',cat:'necklaces',type:'pendant',price:140,tone:'clay',gem:'lapis',tag:'NEW',desc:'The palace emblem in miniature, on a fine 45 cm chain.'},
-  {id:'p4',name:'Emir Filigree Cuff',cat:'bracelets',type:'cuff',price:260,tone:'sand',gem:'gold',tag:'HANDMADE',desc:'An open cuff of hand-twisted filigree, after the silverwork of the Emir’s court.'},
-  {id:'p5',name:'Lapis Bead Necklace',cat:'necklaces',type:'necklace',price:190,tone:'ivory',gem:'lapis',desc:'Lapis lazuli beads strung between small silver spacers.'},
-  {id:'p6',name:'Peacock Garden Brooch',cat:'gifts',type:'brooch',price:95,tone:'rose',gem:'turq',tag:'NEW',desc:'For the peacocks that walk the palace gardens.'},
-  {id:'p7',name:'Ganch Carved Bangle',cat:'bracelets',type:'bangle',price:150,tone:'clay',gem:'gold',desc:'A solid bangle engraved with the carved-plaster (ganch) motifs of the palace halls.'},
-  {id:'p8',name:'Suzani Drop Earrings',cat:'earrings',type:'earrings',price:110,tone:'sand',gem:'coral',desc:'Coral drops after the flowers of Bukhara suzani embroidery.'}
-];
+let PRODUCTS = [], SHOP = {}, SOURCE = 'demo', DIRTY = false;
 const SLIDES = [
   {k:'s1',kicker:'NEW COLLECTION',title:'STAR & MOON',sub:'Silver and lapis, inspired by the summer palace of the last Emir of Bukhara.',cta:'DISCOVER',href:'#newin',tone:'lapis',gem:'gold',motif:'star',dark:1},
   {k:'s2',kicker:'HANDMADE IN BUKHARA',title:'THE EMIR’S SILVER',sub:'Filigree cuffs and chains, worked by hand in our atelier.',cta:'SHOP BRACELETS',href:'#newin',filter:'bracelets',tone:'sand',gem:'gold',motif:'cuff'},
@@ -31,8 +22,15 @@ const D = {template:'A',grid:'clean',cols:4,header:'grand',theme:'white',accent:
   texts:{},images:{},order:['hero','marquee','newin','palace','categories','visit','newsletter'],hidden:[],products:null};
 
 let base = structuredClone(D), S = structuredClone(D), bag = [];
-const prods = () => S.products || PRODUCTS;
-const byId = id => prods().find(p => p.id === id);
+const live = p => p.status !== 'draft' && p.status !== 'hidden';
+const prods = () => PRODUCTS.filter(live).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+const byId = id => PRODUCTS.find(p => p.id === id);
+const L = window.I18N || {LANGS:{en:'English'}};
+let LANG = 'en';
+const t = (k, d) => (L[LANG] && L[LANG][k]) ?? (L.en && L.en[k]) ?? d ?? k;
+const pn = p => p.tr?.[LANG]?.name || p.name, pdsc = p => p.tr?.[LANG]?.desc || p.desc || '';
+const tag = x => x ? t('tag.' + x, x) : '';
+const soldOut = p => p.stock != null && p.stock !== '' && +p.stock <= 0;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { toast('STORAGE FULL — USE A SMALLER IMAGE'); return false; } };
 const saveBag = () => localStorage.setItem(BAGKEY, JSON.stringify(bag));
 function price(n){const [r,d]=CUR[S.currency]||CUR.USD;let v=n*r;if(!d)v=Math.round(v/1000)*1000;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,d?',':' ')+' '+S.currency}
@@ -95,11 +93,13 @@ function renderHero(){
   document.documentElement.classList.toggle('snap', t === 'A');
   if (t === 'C') bindRail();
 }
+const src = (p, i) => (p._img && p._img[i]) ? ` data-src="${esc(p._img[i])}"` : '';
 function card(p){
-  return `<article class="card reveal" data-id="${p.id}" data-cat="${p.cat}"><div class="card-media" data-qv="${p.id}">`+
-  `<div class="media" data-slot="${p.id}">${art(p.type,p.tone,p.gem)}</div><div class="media alt" data-slot="${p.id}b">${art(p.type,ALT[p.tone]||'clay',p.gem,{s:1.7,pat:.06})}</div>`+
-  `${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<button class="qadd" data-add="${p.id}" aria-label="Add ${esc(p.name)} to bag"><i></i></button></div>`+
-  `<div class="card-info"><h3>${esc(p.name)}</h3><span class="price">${price(p.price)}</span></div></article>`;
+  const so = soldOut(p), hover = p._img?.length ? (p._img[1] ? `<div class="media alt" data-slot="${p.id}b"${src(p,1)}></div>` : '') : `<div class="media alt" data-slot="${p.id}b">${art(p.type,ALT[p.tone]||'clay',p.gem,{s:1.7,pat:.06})}</div>`;
+  return `<article class="card reveal${so?' sold':''}" data-id="${p.id}" data-cat="${p.cat}"><div class="card-media" data-qv="${p.id}">`+
+  `<div class="media" data-slot="${p.id}" data-prod${src(p,0)}>${art(p.type,p.tone,p.gem)}</div>${hover}`+
+  `${so?`<span class="tag">${t('soldout')}</span>`:p.tag?`<span class="tag">${esc(tag(p.tag))}</span>`:''}${so?'':`<button class="qadd" data-add="${p.id}" aria-label="${esc(t('add'))}: ${esc(pn(p))}"><i></i></button>`}</div>`+
+  `<div class="card-info"><h3>${esc(pn(p))}</h3><span class="price">${p.compare>p.price?`<s>${price(p.compare)}</s> `:''}${price(p.price)}</span></div></article>`;
 }
 let filter = 'all';
 function renderGrid(){
@@ -107,11 +107,11 @@ function renderGrid(){
   g.className = 'grid g-' + S.grid; g.style.setProperty('--cols', S.cols);
   g.innerHTML = prods().map(card).join('');
   const cats = ['all',...new Set(prods().map(p=>p.cat))];
-  $('#filters').innerHTML = cats.map(c=>`<button data-f="${c}">${c.toUpperCase()}</button>`).join('');
+  $('#filters').innerHTML = cats.map(c=>`<button data-f="${c}">${esc(c==='all'?t('all','ALL'):t('cat.'+c, c.toUpperCase()))}</button>`).join('');
   $('#views').innerHTML = [1,2,4,6].map(n=>`<button data-cols="${n}" aria-label="${n} per row">${'<i></i>'.repeat(n)}</button>`).join('');
   applyFilter(filter, true);
   $$('#views button').forEach(b=>b.classList.toggle('on', +b.dataset.cols === (matchMedia('(max-width:900px)').matches ? +(g.dataset.m||2) : S.cols)));
-  $('#catList').innerHTML = CATS.map((c,i)=>`<li><a href="#newin" data-filter="${c[0]}" data-cat-i="${i}"><span class="n">0${i+1}</span><span class="w">${c[1]}</span><span class="c">(${prods().filter(p=>p.cat===c[0]).length})</span></a></li>`).join('');
+  $('#catList').innerHTML = CATS.map((c,i)=>`<li><a href="#newin" data-filter="${c[0]}" data-cat-i="${i}"><span class="n">0${i+1}</span><span class="w">${esc(t('cat.'+c[0],c[1]))}</span><span class="c">(${prods().filter(p=>p.cat===c[0]).length})</span></a></li>`).join('');
 }
 function applyFilter(f, quiet){
   filter = f;
@@ -120,19 +120,25 @@ function applyFilter(f, quiet){
   if (!quiet) $$('#grid .card:not(.hide)').forEach((c,i)=>{c.classList.remove('in');setTimeout(()=>c.classList.add('in'),30+i*50)});
 }
 function applyTexts(){
-  $$('[data-edit]').forEach(el=>{const v=S.texts[el.dataset.edit]; if (v != null) el.textContent = v;});
+  const own = S.texts[LANG] || {};
+  $$('[data-edit]').forEach(el=>{ if (el.dataset.def == null) el.dataset.def = el.textContent; const k = el.dataset.edit;
+    el.textContent = own[k] ?? (LANG === 'en' ? el.dataset.def : (L[LANG]?.[k] ?? el.dataset.def)); });
+  $$('[data-i18n]').forEach(el=>{ if (el.dataset.def == null) el.dataset.def = el.textContent; el.textContent = LANG === 'en' ? el.dataset.def : t(el.dataset.i18n, el.dataset.def); });
+  $$('[data-i18n-ph]').forEach(el=>{ if (el.dataset.def == null) el.dataset.def = el.placeholder; el.placeholder = LANG === 'en' ? el.dataset.def : t(el.dataset.i18nPh, el.dataset.def); });
   const mq = $('.mq-track'), first = mq.firstElementChild;
   $$('span:not(:first-child)', mq).forEach(n=>n.remove());
   for (let i=0;i<3;i++){const c=document.createElement('span');c.textContent=first.textContent;c.setAttribute('aria-hidden','true');mq.append(c)}
 }
 function applyImages(){
-  $$('.media[data-slot]').forEach(m=>{const src=S.images[m.dataset.slot];m.classList.toggle('has-img',!!src);m.style.backgroundImage=src?`url("${src}")`:''});
+  $$('.media[data-slot]').forEach(m=>{const src=(!m.hasAttribute('data-prod')&&S.images[m.dataset.slot])||m.dataset.src||S.images[m.dataset.slot];m.classList.toggle('has-img',!!src);m.style.backgroundImage=src?`url("${src}")`:''});
 }
 function applyStyle(){
   const r = document.documentElement.style, b = document.body;
   b.dataset.theme = S.theme;
   r.setProperty('--accent', S.accent);
-  r.setProperty('--display', `'${S.display}',${S.display==='Inter'?'sans-serif':'serif'}`);
+  r.setProperty('--display', `'${S.display}',${S.display==='Inter'?'sans-serif':"'Playfair Display',serif"}`);
+  document.documentElement.lang = LANG;
+  $$('.langs').forEach(g=>g.innerHTML = Object.keys(L.LANGS).map(c=>`<button data-lang="${c}" class="${c===LANG?'on':''}" title="${L.LANGS[c]}" aria-pressed="${c===LANG}">${g.classList.contains('big')?L.LANGS[c]:c.toUpperCase()}</button>`).join(''));
   r.setProperty('--r', S.radius + 'px');
   r.setProperty('--ls-logo', (S.logoLs/100) + 'em');
   $('#hdr').classList.toggle('compact', S.header === 'compact');
@@ -151,18 +157,21 @@ function renderAll(){
 function renderBag(){
   const n = bag.reduce((a,i)=>a+i.qty,0), tot = bag.reduce((a,i)=>a+(byId(i.id)?.price||0)*i.qty,0);
   $('#bagCount').textContent = n; $('#bagN').textContent = n; $('#bagTotal').textContent = price(tot);
-  $('#bagList').innerHTML = bag.length ? bag.map((i,k)=>{const p=byId(i.id); if(!p) return ''; return `<div class="bag-item"><div class="th"><div class="media" data-slot="${p.id}">${art(p.type,p.tone,p.gem)}</div></div><div><div class="nm"><span>${esc(p.name)}</span><span>${price(p.price*i.qty)}</span></div><div class="meta">${i.size?'SIZE '+i.size:'ONE SIZE'} · 925 SILVER</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${i.qty}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div><button class="rm" data-rm="${k}">REMOVE</button></div></div>`}).join('')
-    : `<p class="bag-empty">YOUR BAG IS EMPTY</p>`;
+  $('#bagList').innerHTML = bag.length ? bag.map((i,k)=>{const p=byId(i.id); if(!p) return ''; return `<div class="bag-item"><div class="th"><div class="media" data-slot="${p.id}" data-prod${src(p,0)}>${art(p.type,p.tone,p.gem)}</div></div><div><div class="nm"><span>${esc(pn(p))}</span><span>${price(p.price*i.qty)}</span></div><div class="meta">${i.size?t('size','SIZE')+' '+esc(i.size):t('onesize','ONE SIZE')} · ${t('silver','925 SILVER')}</div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="−">−</button><span>${i.qty}</span><button data-q="${k}" data-d="1" aria-label="+">+</button></div><button class="rm" data-rm="${k}">${t('remove','REMOVE')}</button></div></div>`}).join('')
+    : `<p class="bag-empty">${t('empty','YOUR BAG IS EMPTY')}</p>`;
+  $('#checkout').disabled = !bag.length;
   applyImages();
 }
 function add(id, size){
   const p = byId(id); if (!p) return;
-  if (p.sizes && !size) return openQV(id);
-  const ex = bag.find(i=>i.id===id && i.size===size);
+  if (soldOut(p)) return toast(t('soldout','SOLD OUT'));
+  if (p.sizes?.length && !size) return openQV(id);
+  const ex = bag.find(i=>i.id===id && i.size===size), have = bag.filter(i=>i.id===id).reduce((a,i)=>a+i.qty,0);
+  if (p.stock != null && p.stock !== '' && have >= +p.stock) return toast(t('left','ONLY {n} LEFT').replace('{n}', p.stock));
   ex ? ex.qty++ : bag.push({id,size,qty:1});
   saveBag(); renderBag();
   const b = $('#bagOpen'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
-  toast(`${p.name.toUpperCase()} — ADDED TO BAG`);
+  toast(`${pn(p).toUpperCase()} — ${t('added','ADDED TO BAG')}`);
 }
 
 /* ---------- overlays ---------- */
@@ -175,18 +184,28 @@ function close(){
   openEl = null; document.body.classList.remove('lock'); $('#scrim').classList.remove('on');
 }
 function openQV(id){
-  const p = byId(id); if (!p) return; let size = null;
-  $('#qvMedia').innerHTML = `<div class="media" data-slot="${p.id}">${art(p.type,p.tone,p.gem)}</div>`;
-  $('#qvInfo').innerHTML = `${p.tag?`<span class="kicker">${esc(p.tag)}</span>`:''}<h2>${esc(p.name)}</h2><span class="price">${price(p.price)}</span><p class="desc">${esc(p.desc||'')}</p>`+
-    (p.sizes?`<div><p class="kicker" style="margin-bottom:10px">SIZE</p><div class="sizes">${p.sizes.map(s=>`<button data-size="${s}">${s}</button>`).join('')}</div></div>`:`<p class="kicker">ONE SIZE</p>`)+
-    `<button class="btn solid full" id="qvAdd">${p.sizes?'SELECT A SIZE':'ADD TO BAG'}</button>`+
-    `<div class="acc"><details><summary>MATERIALS &amp; CARE</summary><p>925 sterling silver, made by hand in Bukhara. Natural stones vary slightly, so every piece is unique. Polish with a soft dry cloth.</p></details><details><summary>SHIPPING &amp; GIFTING</summary><p>Take it with you today, or we ship worldwide. Every piece comes gift-wrapped. Ask us about tax-free shopping for visitors.</p></details></div>`;
-  applyImages(); open($('#qv'));
+  const p = byId(id); if (!p) return; let size = null, cur = 0;
+  const imgs = p._img?.length ? p._img : [null], so = soldOut(p), low = !so && p.stock !== '' && p.stock != null && +p.stock <= (SHOP.lowStock ?? 2);
+  const show = i => { cur = (i + imgs.length) % imgs.length; const u = imgs[cur];
+    $('#qvMedia').innerHTML = `<div class="media" data-slot="${p.id}" data-prod${u?` data-src="${esc(u)}"`:''}>${art(p.type,p.tone,p.gem)}</div>` +
+      (imgs.length > 1 ? `<div class="qv-dots">${imgs.map((x,k)=>`<button data-img="${k}" class="${k===cur?'on':''}" aria-label="${k+1}"></button>`).join('')}</div><button class="qv-arr l" data-img="${cur-1}" aria-label="Previous">←</button><button class="qv-arr r" data-img="${cur+1}" aria-label="Next">→</button>` : '');
+    applyImages(); };
+  show(0);
+  $('#qvInfo').innerHTML = `${p.tag&&!so?`<span class="kicker">${esc(tag(p.tag))}</span>`:''}<h2>${esc(pn(p))}</h2><span class="price">${p.compare>p.price?`<s>${price(p.compare)}</s> `:''}${price(p.price)}</span><p class="desc">${esc(pdsc(p))}</p>`+
+    ((p.material||p.stone)?`<dl class="spec">${p.material?`<div><dt>${t('material','MATERIAL')}</dt><dd>${esc(p.material)}</dd></div>`:''}${p.stone?`<div><dt>${t('stone','STONE')}</dt><dd>${esc(p.stone)}</dd></div>`:''}</dl>`:'')+
+    (p.sizes?.length?`<div><p class="kicker" style="margin-bottom:10px">${t('size','SIZE')}</p><div class="sizes">${p.sizes.map(z=>`<button data-size="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>`:`<p class="kicker">${t('onesize','ONE SIZE')}</p>`)+
+    (low?`<p class="low">${t('left','ONLY {n} LEFT').replace('{n}',p.stock)}</p>`:'')+
+    `<button class="btn solid full" id="qvAdd" ${so?'disabled':''}>${so?t('soldout','SOLD OUT'):p.sizes?.length?t('select','SELECT A SIZE'):t('add','ADD TO BAG')}</button>`+
+    `<div class="acc"><details><summary>${t('acc.care','MATERIALS & CARE')}</summary><p>${t('acc.care.t')}</p></details><details><summary>${t('acc.ship','SHIPPING & GIFTING')}</summary><p>${t('acc.ship.t')}</p></details></div>`;
+  open($('#qv'));
+  $('#qvMedia').onclick = e => { const b = e.target.closest('[data-img]'); if (b){ e.stopPropagation(); show(+b.dataset.img); } else if (!document.body.classList.contains('img-edit')) $('#qvMedia').classList.toggle('zoom'); };
+  $('#qv').onkeydown = e => { if (imgs.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1)); };
   $('#qvInfo').onclick = e => {
     const sb = e.target.closest('[data-size]');
-    if (sb){ size = sb.dataset.size; $$('.sizes button').forEach(b=>b.classList.toggle('on', b===sb)); $('#qvAdd').textContent = 'ADD TO BAG'; }
-    if (e.target.id === 'qvAdd'){ if (p.sizes && !size){ const s=$('.sizes'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); return; } add(p.id,size); close(); }
+    if (sb){ size = sb.dataset.size; $$('.sizes button').forEach(b=>b.classList.toggle('on', b===sb)); $('#qvAdd').textContent = t('add','ADD TO BAG'); }
+    if (e.target.id === 'qvAdd'){ if (p.sizes?.length && !size){ const z=$('.sizes'); z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); return; } add(p.id,size); close(); }
   };
+  $('#qv .x').focus();
 }
 let tt;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2400); }
@@ -194,8 +213,9 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on
 /* ---------- search ---------- */
 function search(q){
   q = q.trim().toLowerCase();
-  const r = q ? prods().filter(p=>(p.name+' '+p.cat+' '+p.gem+' '+(p.desc||'')).toLowerCase().includes(q)) : prods();
-  $('#qres').innerHTML = r.length ? r.map(card).join('') : `<p class="search-none">NO RESULTS FOR “${esc(q.toUpperCase())}”</p>`;
+  const hay = p => [p.name,p.cat,p.gem,p.stone,p.material,p.desc,p.sku,t('cat.'+p.cat),...Object.values(p.tr||{}).flatMap(x=>[x.name,x.desc])].join(' ').toLowerCase();
+  const r = q ? prods().filter(p=>hay(p).includes(q)) : prods();
+  $('#qres').innerHTML = r.length ? r.map(card).join('') : `<p class="search-none">${t('q.none','NO RESULTS FOR')} “${esc(q.toUpperCase())}”</p>`;
   $$('#qres .card').forEach(c=>c.classList.add('in')); applyImages();
 }
 
@@ -249,11 +269,13 @@ function bind(){
   $('#q').oninput = e => search(e.target.value);
   $('.search-tags').onclick = e => { if (e.target.tagName==='BUTTON'){ $('#q').value = e.target.textContent; search(e.target.textContent); } };
   $('#bagOpen').onclick = () => open($('#bag'));
-  $('#checkout').onclick = () => toast(bag.length ? 'CHECKOUT PAGE IS NEXT IN THE BUILD' : 'YOUR BAG IS EMPTY');
+  $('#checkout').onclick = () => { if (!bag.length) return; $('#bag').classList.add('co-on'); renderCheckout(); setTimeout(()=>$('#coName').focus(), 350); };
+  $('#coBack').onclick = () => $('#bag').classList.remove('co-on');
+  $('#co').onsubmit = e => e.preventDefault();
+  $('#coBtns').onclick = e => { const b = e.target.closest('[data-send]'); if (b) sendOrder(b.dataset.send); };
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   $$('.menu-tabs button').forEach(b=>b.onclick=()=>{ $$('.menu-tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.menu-panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===b.dataset.tab)); });
   $('#qvMedia').addEventListener('mousemove', e => { const m=$('#qvMedia'),r=m.getBoundingClientRect(),md=$('.media',m); if(md) md.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; });
-  $('#qvMedia').onclick = () => { if (!document.body.classList.contains('img-edit')) $('#qvMedia').classList.toggle('zoom'); };
 
   document.addEventListener('click', e => {
     const t = e.target;
@@ -270,7 +292,7 @@ function bind(){
     const lb = t.closest('[data-lb]'); if (lb){ const tr=$('.lb-track'); tr.scrollBy({left: +lb.dataset.lb * tr.querySelector('.card-lb').offsetWidth + 8 * +lb.dataset.lb, behavior:'smooth'}); }
     const q = t.closest('[data-q]'); if (q){ const i=bag[+q.dataset.q]; i.qty += +q.dataset.d; if (i.qty<1) bag.splice(+q.dataset.q,1); saveBag(); renderBag(); }
     const rm = t.closest('[data-rm]'); if (rm){ bag.splice(+rm.dataset.rm,1); saveBag(); renderBag(); }
-    const soon = t.closest('[data-soon]'); if (soon){ e.preventDefault(); toast(soon.dataset.soon.toUpperCase() + ' — COMING IN A LATER PAGE'); }
+    const soon = t.closest('[data-soon]'); if (soon){ e.preventDefault(); toast((soon.textContent || soon.dataset.soon).toUpperCase() + ' — ' + t('soon','COMING SOON')); }
     if (t.closest('.menu a[href^="#"]')) close();
   });
   document.addEventListener('change', e => { if (e.target.matches('[data-currency]')){ S.currency = e.target.value; save(); renderGrid(); renderBag(); applyTexts(); applyImages(); applyStyle(); document.dispatchEvent(new CustomEvent('app:render')); } });
@@ -287,10 +309,36 @@ function bind(){
     e.preventDefault();
     const em=$('#newsEmail'), ok=$('#newsOk'), m=$('.form-msg'), good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value);
     em.parentElement.classList.toggle('err',!good); ok.parentElement.classList.toggle('err',!ok.checked);
-    m.textContent = !good ? 'PLEASE ENTER A VALID E-MAIL' : !ok.checked ? 'PLEASE ACCEPT THE PRIVACY STATEMENT' : 'THANK YOU — YOU ARE ON THE LIST';
+    m.textContent = !good ? t('n.bad') : !ok.checked ? t('n.priv') : t('n.ok');
     if (good && ok.checked) e.target.reset();
   };
   $('#yr').textContent = new Date().getFullYear();
+}
+
+/* ---------- checkout: send the order to the boutique by WhatsApp or Telegram ---------- */
+let ref = '';
+const waNum = () => (SHOP.whatsapp||'').replace(/\D/g,''), tgUser = () => (SHOP.telegram||'').trim().replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');
+function renderCheckout(){
+  ref = ref || 'SIT-' + Date.now().toString(36).slice(-5).toUpperCase();
+  const tot = bag.reduce((a,i)=>a+(byId(i.id)?.price||0)*i.qty,0);
+  $('#coSum').innerHTML = bag.map(i=>{const p=byId(i.id); return p?`<div><span>${i.qty} × ${esc(pn(p))}${i.size?' · '+esc(i.size):''}</span><span>${price(p.price*i.qty)}</span></div>`:''}).join('') + `<div class="tot"><span>${t('total','TOTAL')}</span><span>${price(tot)}</span></div><div class="ref"><span>${t('co.ref')}</span><span>${ref}</span></div>`;
+  $('#coBtns').innerHTML = (waNum()?`<button type="button" class="btn solid full" data-send="wa">${t('co.wa')}</button>`:'') + (tgUser()?`<button type="button" class="btn full" data-send="tg">${t('co.tg')}</button>`:'') + (!waNum()&&!tgUser()?`<p class="note">${t('co.none')}</p>`:'');
+}
+function orderText(){
+  const tot = bag.reduce((a,i)=>a+(byId(i.id)?.price||0)*i.qty,0), when = $('#coWhen').value.trim();
+  return [t('co.msg'), ...bag.map(i=>{const p=byId(i.id); return p?`• ${i.qty} × ${pn(p)}${p.sku?' ('+p.sku+')':''}${i.size?' — '+t('size','SIZE')+' '+i.size:''} — ${price(p.price*i.qty)}`:''}),
+    `${t('total','TOTAL')}: ${price(tot)}`, `${t('co.ref')}: ${ref}`, `${t('co.from')}: ${$('#coName').value.trim()}`, when ? `${t('co.visit')}: ${when}` : ''].filter(Boolean).join('\n');
+}
+async function sendOrder(via){
+  const n = $('#coName'); n.parentElement.classList.toggle('err', !n.value.trim());
+  if (!n.value.trim()) return toast(t('co.need'));
+  const msg = orderText();
+  if (via === 'wa') window.open(`https://wa.me/${waNum()}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  else { try { await navigator.clipboard.writeText(msg); toast(t('co.copied')); } catch (e) {} window.open(`https://t.me/${tgUser()}`, '_blank', 'noopener'); }
+}
+function setLang(l){
+  if (!L.LANGS[l]) return; LANG = l; try { localStorage.setItem('sitora.lang', l); } catch (e) {}
+  renderAll(); if ($('#bag').classList.contains('co-on')) renderCheckout();
 }
 
 /* ---------- boot ---------- */
@@ -298,8 +346,18 @@ async function boot(){
   try { const r = await fetch('site-config.json', {cache:'no-store'}); if (r.ok) Object.assign(base, await r.json()); } catch (e) {}
   try { S = Object.assign(structuredClone(base), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = structuredClone(base); }
   try { bag = JSON.parse(localStorage.getItem(BAGKEY) || '[]'); } catch (e) { bag = []; }
+  if (S.texts && Object.values(S.texts).some(v => typeof v === 'string')) S.texts = {en: S.texts};
+  S.texts ||= {}; delete S.products;
+  let saved = null; try { saved = localStorage.getItem('sitora.lang'); } catch (e) {}
+  const qs = new URLSearchParams(location.search), nav = (navigator.language || 'en').slice(0,2);
+  LANG = qs.get('lang') || saved || (L.LANGS[nav] ? nav : 'en'); if (!L.LANGS[LANG]) LANG = 'en';
+  try { const c = await window.Store.catalog({live: qs.has('live')}); PRODUCTS = await window.Store.resolve(c.products || []); SHOP = c.shop || {}; SOURCE = c.source; DIRTY = c.source === 'draft' && (c.updated||0) > (c.publishedAt||0); }
+  catch (e) { PRODUCTS = window.Store ? structuredClone(window.Store.DEFAULT_PRODUCTS) : []; }
+  bag = bag.filter(i => byId(i.id));
+  $('#draftbar').hidden = !DIRTY;
   bind(); renderAll();
-  window.App = Object.assign(window.App || {}, {get S(){return S}, set S(v){S=v}, base, D, PRODUCTS, SLIDES, CATS, CUR, save, renderAll, applyStyle, applyTexts, applyImages, renderGrid, toast, art, prods});
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+  window.App = Object.assign(window.App || {}, {get S(){return S}, set S(v){S=v}, base, D, get PRODUCTS(){return PRODUCTS}, SLIDES, CATS, CUR, save, renderAll, applyStyle, applyTexts, applyImages, renderGrid, toast, art, prods, setLang, get lang(){return LANG}, get LANGS(){return L.LANGS}});
   document.dispatchEvent(new CustomEvent('app:ready'));
 }
 boot();

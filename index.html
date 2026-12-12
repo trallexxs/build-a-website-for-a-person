@@ -23,9 +23,10 @@
     <a href="#top" class="logo" data-brand aria-label="Home">SITORA</a>
   </div>
   <nav class="hdr-r" aria-label="Utility">
-    <button class="search-trigger" id="searchOpen"><span>SEARCH</span></button>
-    <a href="#" class="hlink" data-soon="Log in">LOG IN</a>
-    <a href="#visit" class="hlink">HELP</a>
+    <button class="search-trigger" id="searchOpen"><span data-i18n="search">SEARCH</span></button>
+    <a href="#" class="hlink" data-soon="Log in" data-i18n="login">LOG IN</a>
+    <a href="#visit" class="hlink" data-i18n="help">HELP</a>
+    <div class="langs" role="group" aria-label="Language"></div>
     <button class="bag-btn" id="bagOpen" aria-label="Open bag">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
       <span class="bag-count" id="bagCount">0</span>
@@ -36,32 +37,33 @@
 <!-- MENU DRAWER -->
 <aside class="menu" id="menu" aria-hidden="true" aria-label="Main menu">
   <div class="menu-tabs" role="tablist">
-    <button class="on" data-tab="j" role="tab">JEWELLERY</button>
-    <button data-tab="s" role="tab">GIFTS</button>
-    <button data-tab="p" role="tab">THE PALACE</button>
+    <button class="on" data-tab="j" role="tab" data-i18n="tab.j">JEWELLERY</button>
+    <button data-tab="s" role="tab" data-i18n="tab.s">GIFTS</button>
+    <button data-tab="p" role="tab" data-i18n="tab.p">THE PALACE</button>
   </div>
   <div class="menu-panel on" data-panel="j">
-    <a href="#newin" data-filter="all">NEW IN</a>
-    <a href="#newin" data-filter="rings">RINGS</a>
-    <a href="#newin" data-filter="earrings">EARRINGS</a>
-    <a href="#newin" data-filter="necklaces">NECKLACES</a>
-    <a href="#newin" data-filter="bracelets">BRACELETS</a>
-    <a href="#newin" data-filter="gifts">BROOCHES</a>
+    <a href="#newin" data-filter="all" data-i18n="m.new">NEW IN</a>
+    <a href="#newin" data-filter="rings" data-i18n="cat.rings">RINGS</a>
+    <a href="#newin" data-filter="earrings" data-i18n="cat.earrings">EARRINGS</a>
+    <a href="#newin" data-filter="necklaces" data-i18n="cat.necklaces">NECKLACES</a>
+    <a href="#newin" data-filter="bracelets" data-i18n="cat.bracelets">BRACELETS</a>
+    <a href="#newin" data-filter="gifts" data-i18n="m.brooches">BROOCHES</a>
     <span class="sep"></span>
-    <a href="#hero" class="em">STAR &amp; MOON COLLECTION</a>
+    <a href="#hero" class="em" data-i18n="m.coll">STAR &amp; MOON COLLECTION</a>
   </div>
   <div class="menu-panel" data-panel="s">
-    <a href="#newin" data-filter="gifts">GIFT EDIT</a>
-    <a href="#" data-soon="Gift cards">GIFT CARDS</a>
-    <a href="#" data-soon="Suzani pouches">SUZANI POUCHES</a>
+    <a href="#newin" data-filter="gifts" data-i18n="m.giftedit">GIFT EDIT</a>
+    <a href="#" data-soon="Gift cards" data-i18n="m.giftcards">GIFT CARDS</a>
+    <a href="#" data-soon="Suzani pouches" data-i18n="m.suzani">SUZANI POUCHES</a>
   </div>
   <div class="menu-panel" data-panel="p">
-    <a href="#palace">THE STORY</a>
-    <a href="#visit">VISIT THE BOUTIQUE</a>
-    <a href="#visit">OPENING HOURS</a>
+    <a href="#palace" data-i18n="m.story">THE STORY</a>
+    <a href="#visit" data-i18n="m.visit">VISIT THE BOUTIQUE</a>
+    <a href="#visit" data-i18n="m.hours">OPENING HOURS</a>
   </div>
   <div class="menu-foot">
-    <label class="sel">CURRENCY <select data-currency></select></label>
+    <div class="langs big" role="group" aria-label="Language"></div>
+    <label class="sel"><span data-i18n="currency">CURRENCY</span> <select data-currency></select></label>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -69,11 +71,12 @@
 <!-- SEARCH -->
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="Search">
   <button class="x" data-close aria-label="Close search"></button>
-  <label class="search-field"><input id="q" type="search" placeholder="WHAT ARE YOU LOOKING FOR?" autocomplete="off"></label>
-  <div class="search-tags"><span>POPULAR</span><button>STAR</button><button>MOON</button><button>LAPIS</button><button>TURQUOISE</button><button>EARRINGS</button></div>
+  <label class="search-field"><input id="q" type="search" placeholder="WHAT ARE YOU LOOKING FOR?" data-i18n-ph="q.ph" autocomplete="off"></label>
+  <div class="search-tags"><span data-i18n="popular">POPULAR</span><button data-i18n="q.t1">STAR</button><button data-i18n="q.t2">MOON</button><button data-i18n="q.t3">LAPIS</button><button data-i18n="q.t4">TURQUOISE</button><button data-i18n="q.t5">EARRINGS</button></div>
   <div class="grid g-clean search-res" id="qres" style="--cols:6"></div>
 </div>
 
+<div class="draftbar" id="draftbar" hidden><span data-i18n="draft">YOU ARE SEEING UNPUBLISHED CHANGES</span><a href="?live" data-i18n="draft.live">VIEW PUBLISHED VERSION</a></div>
 <main id="main">
   <span id="top"></span>
   <section class="hero" id="hero" data-section="hero"></section>
@@ -117,12 +120,12 @@
       <p class="kicker" data-edit="v-k">VISIT THE BOUTIQUE</p>
       <h2 class="display" data-edit="v-t">Five minutes from the palace gate</h2>
       <dl class="info">
-        <div><dt>ADDRESS</dt><dd data-edit="v-addr">Sitorai Mohi-Khosa road, Bukhara, Uzbekistan</dd></div>
-        <div><dt>HOURS</dt><dd data-edit="v-hours">Every day · 9:00 — 19:00</dd></div>
-        <div><dt>PHONE · TELEGRAM</dt><dd data-edit="v-phone">+998 00 000 00 00</dd></div>
-        <div><dt>WE SPEAK</dt><dd data-edit="v-lang">English · Русский · O‘zbek</dd></div>
+        <div><dt data-i18n="v.addr">ADDRESS</dt><dd data-edit="v-addr">Sitorai Mohi-Khosa road, Bukhara, Uzbekistan</dd></div>
+        <div><dt data-i18n="v.hours">HOURS</dt><dd data-edit="v-hours">Every day · 9:00 — 19:00</dd></div>
+        <div><dt data-i18n="v.phone">PHONE · TELEGRAM</dt><dd data-edit="v-phone">+998 00 000 00 00</dd></div>
+        <div><dt data-i18n="v.lang">WE SPEAK</dt><dd data-edit="v-lang">English · Русский · O‘zbek</dd></div>
       </dl>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sitorai+Mohi-Khosa+Palace+Bukhara">GET DIRECTIONS</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sitorai+Mohi-Khosa+Palace+Bukhara" data-i18n="directions">GET DIRECTIONS</a>
     </div>
     <div class="visit-map"><iframe title="Map to the boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sitorai+Mohi-Khosa+Palace,+Bukhara&amp;z=14&amp;output=embed"></iframe></div>
   </section>
@@ -131,9 +134,9 @@
     <h2 class="display" data-edit="n-t">Join the list</h2>
     <p data-edit="n-p">New pieces, palace stories and private viewings. Once a month, never more.</p>
     <form id="newsForm" novalidate>
-      <label class="field"><input type="email" required placeholder=" " id="newsEmail" autocomplete="email"><span>E-MAIL</span></label>
-      <label class="check"><input type="checkbox" required id="newsOk"><i></i><span>I have read and accept the privacy statement</span></label>
-      <button class="btn">SUBSCRIBE</button>
+      <label class="field"><input type="email" required placeholder=" " id="newsEmail" autocomplete="email"><span data-i18n="email">E-MAIL</span></label>
+      <label class="check"><input type="checkbox" required id="newsOk"><i></i><span data-i18n="privacy">I have read and accept the privacy statement</span></label>
+      <button class="btn" data-i18n="subscribe">SUBSCRIBE</button>
       <p class="form-msg" aria-live="polite"></p>
     </form>
   </section>
@@ -141,10 +144,10 @@
 
 <footer class="ftr" data-hdr="light">
   <div class="ftr-cols">
-    <div><h4>HELP</h4><a href="#" data-soon="Shipping">SHIPPING</a><a href="#" data-soon="Tax-free shopping">TAX-FREE SHOPPING</a><a href="#" data-soon="Ring size guide">RING SIZE GUIDE</a><a href="#visit">CONTACT</a></div>
-    <div><h4>FOLLOW US</h4><a href="#" data-soon="Instagram">INSTAGRAM</a><a href="#" data-soon="Telegram">TELEGRAM</a><a href="#" data-soon="WhatsApp">WHATSAPP</a></div>
-    <div><h4>COMPANY</h4><a href="#palace">THE PALACE</a><a href="#" data-soon="Atelier">OUR ATELIER</a></div>
-    <div><h4>POLICIES</h4><a href="#" data-soon="Privacy">PRIVACY</a><a href="#" data-soon="Terms">TERMS OF PURCHASE</a></div>
+    <div><h4 data-i18n="f.help">HELP</h4><a href="#" data-soon="Shipping" data-i18n="f.ship">SHIPPING</a><a href="#" data-soon="Tax-free shopping" data-i18n="f.tax">TAX-FREE SHOPPING</a><a href="#" data-soon="Ring size guide" data-i18n="f.ring">RING SIZE GUIDE</a><a href="#visit" data-i18n="f.contact">CONTACT</a></div>
+    <div><h4 data-i18n="f.follow">FOLLOW US</h4><a href="#" data-soon="Instagram">INSTAGRAM</a><a href="#" data-soon="Telegram">TELEGRAM</a><a href="#" data-soon="WhatsApp">WHATSAPP</a></div>
+    <div><h4 data-i18n="f.company">COMPANY</h4><a href="#palace" data-i18n="f.palace">THE PALACE</a><a href="#" data-soon="Atelier" data-i18n="f.atelier">OUR ATELIER</a></div>
+    <div><h4 data-i18n="f.policies">POLICIES</h4><a href="#" data-soon="Privacy" data-i18n="f.privacy">PRIVACY</a><a href="#" data-soon="Terms" data-i18n="f.terms">TERMS OF PURCHASE</a></div>
   </div>
   <div class="ftr-bottom"><span>© <span id="yr"></span> <span data-brand>SITORA</span> · BUKHARA</span><label class="sel"><select data-currency aria-label="Currency"></select></label></div>
   <div class="ftr-mark" data-brand aria-hidden="true">SITORA</div>
@@ -152,9 +155,18 @@
 
 <!-- BAG -->
 <aside class="bag" id="bag" aria-hidden="true" aria-label="Shopping bag">
-  <div class="bag-head"><span>BAG <b id="bagN">0</b></span><button class="x" data-close aria-label="Close bag"></button></div>
+  <div class="bag-head"><span><span data-i18n="bag">BAG</span> <b id="bagN">0</b></span><button class="x" data-close aria-label="Close bag"></button></div>
   <div class="bag-list" id="bagList"></div>
-  <div class="bag-foot"><div class="row"><span>TOTAL</span><b id="bagTotal">0</b></div><p class="note">Gift wrapping included · Tax-free forms on request</p><button class="btn full" id="checkout">CONTINUE</button></div>
+  <div class="bag-foot"><div class="row"><span data-i18n="total">TOTAL</span><b id="bagTotal">0</b></div><p class="note" data-i18n="bag.note">Gift wrapping included · Tax-free forms on request</p><button class="btn full" id="checkout" data-i18n="continue">CONTINUE</button></div>
+  <form class="co" id="co" novalidate>
+    <button type="button" class="co-back" id="coBack" data-i18n="co.back">BACK TO BAG</button>
+    <h3 class="display" data-i18n="co.title">SEND YOUR ORDER</h3>
+    <p class="note" data-i18n="co.p">We reserve the pieces for you and confirm your order in the chat. Pay at the boutique or by payment link.</p>
+    <label class="field"><input id="coName" required placeholder=" " autocomplete="name"><span data-i18n="co.name">YOUR NAME</span></label>
+    <label class="field"><input id="coWhen" placeholder=" "><span data-i18n="co.when">WHEN WILL YOU VISIT? / HOTEL</span></label>
+    <div class="co-sum" id="coSum"></div>
+    <div class="co-btns" id="coBtns"></div>
+  </form>
 </aside>
 
 <!-- QUICK VIEW -->
@@ -170,6 +182,8 @@
 <div class="cat-float" id="catFloat" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/store.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/studio.js"></script>
 </body>

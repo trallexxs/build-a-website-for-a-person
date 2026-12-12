@@ -37,23 +37,16 @@ function panel(){
       <label class="st-range"><span>LOGO LETTER SPACING <output>${S.logoLs}</output></span><input type="range" min="-8" max="30" data-input="logoLs" data-num value="${S.logoLs}"></label>
       <label class="st-range"><span>CORNER RADIUS <output>${S.radius}px</output></span><input type="range" min="0" max="24" data-input="radius" data-num value="${S.radius}"></label>
       <p class="st-h">CURRENCY</p><div class="st-seg">${Object.keys(A.CUR).map(c=>`<button data-set="currency" data-val="${c}" class="${S.currency===c?'on':''}">${c}</button>`).join('')}</div>`,
-    content: `<p class="st-h">EDIT ON THE PAGE</p>
+    content: `<p class="st-h">LANGUAGE YOU ARE EDITING</p><div class="st-seg">${Object.entries(A.LANGS).map(([c,n])=>`<button data-lang="${c}" class="${A.lang===c?'on':''}">${n}</button>`).join('')}</div>
+      <p class="st-p" style="margin-top:8px">Text you type is saved for this language only. The other languages keep their own text.</p>
+      <p class="st-h">EDIT ON THE PAGE</p>
       <label class="st-sw2"><input type="checkbox" id="stText" ${document.body.classList.contains('text-edit')?'checked':''}><i></i><span><b>Edit text</b><small>Click any headline or paragraph and type</small></span></label>
       <label class="st-sw2"><input type="checkbox" id="stImg" ${document.body.classList.contains('img-edit')?'checked':''}><i></i><span><b>Replace images</b><small>Click any picture to upload your photo</small></span></label>
       <p class="st-h">SECTIONS · ORDER &amp; VISIBILITY</p>
       <ul class="st-secs">${S.order.map((id,i)=>`<li><label><input type="checkbox" data-sec="${id}" ${S.hidden.includes(id)?'':'checked'}>${SECTION_NAMES[id]||id}</label><span><button data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button data-mv="${i}" data-d="1" ${i<S.order.length-1?'':'disabled'} aria-label="Move down">↓</button></span></li>`).join('')}</ul>
       <button class="st-link" id="stClearText">Restore original text</button> <button class="st-link" id="stClearImg">Remove uploaded images</button>`,
-    products: `<p class="st-h">PRODUCTS · ${A.prods().length}</p><p class="st-p">Change name, price (USD), label, shape, colour and description. Upload photos in Content → Replace images.</p>
-      <div class="st-prods">${A.prods().map((p,i)=>`<details class="st-prod"><summary><span class="st-mini">${A.art(p.type,p.tone,p.gem)}</span><b>${esc(p.name)}</b><em>$${p.price}</em></summary>
-        <div class="st-pf"><label>NAME<input data-p="${i}" data-k="name" value="${esc(p.name)}"></label><label>PRICE USD<input type="number" min="0" data-p="${i}" data-k="price" value="${p.price}"></label>
-        <label>LABEL<input data-p="${i}" data-k="tag" value="${esc(p.tag||'')}" placeholder="NEW, BESTSELLER…"></label>
-        <label>CATEGORY<select data-p="${i}" data-k="cat">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></label>
-        <label>DRAWING<select data-p="${i}" data-k="type">${TYPES.map(c=>`<option ${c===p.type?'selected':''}>${c}</option>`).join('')}</select></label>
-        <label>BACKGROUND<select data-p="${i}" data-k="tone">${TONES.map(c=>`<option ${c===p.tone?'selected':''}>${c}</option>`).join('')}</select></label>
-        <label class="w">SIZES (comma separated, empty = one size)<input data-p="${i}" data-k="sizes" value="${(p.sizes||[]).join(', ')}"></label>
-        <label class="w">DESCRIPTION<textarea rows="3" data-p="${i}" data-k="desc">${esc(p.desc||'')}</textarea></label>
-        <button class="st-link danger" data-del="${i}">Delete product</button></div></details>`).join('')}</div>
-      <button class="st-btn" id="stAddP">+ ADD PRODUCT</button>`
+    products: `<p class="st-h">PRODUCTS & PHOTOS</p><p class="st-p">Products, photos, stock, prices, translations and orders are managed in the Admin panel. Changes there appear here instantly.</p>
+      <a class="st-btn solid" href="admin.html" target="_blank" rel="noopener">OPEN ADMIN PANEL ↗</a>`
   };
   return T[tab];
 }
@@ -91,7 +84,7 @@ function setTextMode(on){
 }
 document.addEventListener('input', e => {
   const el = e.target.closest?.('[data-edit][contenteditable]'); if (!el) return;
-  A.S.texts[el.dataset.edit] = el.innerText.replace(/\n$/,'');
+  (A.S.texts[A.lang] ||= {})[el.dataset.edit] = el.innerText.replace(/\n$/,'');
   if (el.dataset.edit === 'mq') $$('.mq-track span:not(:first-child)').forEach(s=>s.textContent = el.innerText);
   A.save();
 });
@@ -114,7 +107,9 @@ document.addEventListener('click', e => {
   const cm = slots[0]?.closest('.card-media'); if (cm) slots = $$('.media[data-slot]', cm).reverse();
   if (!slots.length) return;
   e.preventDefault(); e.stopPropagation();
-  const pop = $('#stPop'), name = s => s.classList.contains('alt') ? 'HOVER IMAGE' : 'IMAGE';
+  const pop = $('#stPop');
+  if (slots.some(m=>m.hasAttribute('data-prod')||m.closest('.card-media'))){ pop.innerHTML = `<p>PRODUCT PHOTOS</p><a class="st-pop-a" href="admin.html#products" target="_blank" rel="noopener">MANAGE IN ADMIN PANEL ↗</a>`; pop.hidden = false; pop.style.left = Math.min(e.clientX, innerWidth-232)+'px'; pop.style.top = Math.min(e.clientY, innerHeight-90)+'px'; return; }
+  const _x = 0, name = s => s.classList.contains('alt') ? 'HOVER IMAGE' : 'IMAGE';
   pop.innerHTML = `<p>${slots.length>1?'PRODUCT IMAGES':'IMAGE'} · ${esc(slots[slots.length-1].dataset.slot)}</p>` +
     slots.reverse().map(s=>`<button data-up="${s.dataset.slot}">UPLOAD ${name(s)}</button>`).join('') +
     `<button data-url="${slots[0].dataset.slot}">USE IMAGE LINK</button><button data-clr="${slots.map(s=>s.dataset.slot).join(' ')}">RESET TO DRAWING</button>`;
@@ -175,7 +170,7 @@ function bind(){
 function ask(msg, ok='CONFIRM'){ return new Promise(res=>{ const d=document.createElement('div'); d.className='st-ask'; d.innerHTML=`<div><p>${esc(msg)}</p><span><button data-a="0">CANCEL</button><button data-a="1" class="ok">${ok}</button></span></div>`; $('#st').append(d); d.onclick=e=>{const b=e.target.closest('[data-a]'); if(!b&&e.target!==d) return; d.remove(); res(b?.dataset.a==='1');}; }); }
 const ensureP = () => { if (!A.S.products) A.S.products = structuredClone(A.PRODUCTS); };
 
-document.addEventListener('app:render', () => { if (document.body.classList.contains('text-edit')) setTextMode(true); });
+document.addEventListener('app:render', () => { if ($('#stBody') && tab === 'content') draw(); if (document.body.classList.contains('text-edit')) setTextMode(true); });
 document.addEventListener('app:ready', () => {
   A = window.App; build(); bind();
   document.body.classList.remove('st-preview');

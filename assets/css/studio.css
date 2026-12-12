@@ -132,3 +132,6 @@ body.img-edit .card-media .alt{pointer-events:none}
 .st-ask .ok{background:#111;color:#fff;border-color:#111}
 .st-pop .st-in{margin:2px 0 4px}
 @keyframes stf{from{opacity:0}}
+.st-btn.solid{display:flex;align-items:center;justify-content:center;background:#111;color:#fff;border:0;text-decoration:none}
+.st-pop-a{display:block;padding:9px 8px;border-radius:6px;font-size:10.5px;letter-spacing:.06em;color:#111;text-decoration:none}.st-pop-a:hover{background:#f3f3f3}
+body.lock .st-fab{opacity:0;pointer-events:none}
