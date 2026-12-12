@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SITORA — Jewellery of Bukhara</title>
+<meta name="description" content="Handmade silver jewellery from Bukhara, steps from the Sitorai Mohi-Khosa summer palace.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l4 9.5 9.5-3.5-3.5 9 3.5 9-9.5-3.5-4 9.5-4-9.5-9.5 3.5 3.5-9-3.5-9 9.5 3.5z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-l">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <a href="#top" class="logo" data-brand aria-label="Home">SITORA</a>
+  </div>
+  <nav class="hdr-r" aria-label="Utility">
+    <button class="search-trigger" id="searchOpen"><span>SEARCH</span></button>
+    <a href="#" class="hlink" data-soon="Log in">LOG IN</a>
+    <a href="#visit" class="hlink">HELP</a>
+    <button class="bag-btn" id="bagOpen" aria-label="Open bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<!-- MENU DRAWER -->
+<aside class="menu" id="menu" aria-hidden="true" aria-label="Main menu">
+  <div class="menu-tabs" role="tablist">
+    <button class="on" data-tab="j" role="tab">JEWELLERY</button>
+    <button data-tab="s" role="tab">GIFTS</button>
+    <button data-tab="p" role="tab">THE PALACE</button>
+  </div>
+  <div class="menu-panel on" data-panel="j">
+    <a href="#newin" data-filter="all">NEW IN</a>
+    <a href="#newin" data-filter="rings">RINGS</a>
+    <a href="#newin" data-filter="earrings">EARRINGS</a>
+    <a href="#newin" data-filter="necklaces">NECKLACES</a>
+    <a href="#newin" data-filter="bracelets">BRACELETS</a>
+    <a href="#newin" data-filter="gifts">BROOCHES</a>
+    <span class="sep"></span>
+    <a href="#hero" class="em">STAR &amp; MOON COLLECTION</a>
+  </div>
+  <div class="menu-panel" data-panel="s">
+    <a href="#newin" data-filter="gifts">GIFT EDIT</a>
+    <a href="#" data-soon="Gift cards">GIFT CARDS</a>
+    <a href="#" data-soon="Suzani pouches">SUZANI POUCHES</a>
+  </div>
+  <div class="menu-panel" data-panel="p">
+    <a href="#palace">THE STORY</a>
+    <a href="#visit">VISIT THE BOUTIQUE</a>
+    <a href="#visit">OPENING HOURS</a>
+  </div>
+  <div class="menu-foot">
+    <label class="sel">CURRENCY <select data-currency></select></label>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- SEARCH -->
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="Search">
+  <button class="x" data-close aria-label="Close search"></button>
+  <label class="search-field"><input id="q" type="search" placeholder="WHAT ARE YOU LOOKING FOR?" autocomplete="off"></label>
+  <div class="search-tags"><span>POPULAR</span><button>STAR</button><button>MOON</button><button>LAPIS</button><button>TURQUOISE</button><button>EARRINGS</button></div>
+  <div class="grid g-clean search-res" id="qres" style="--cols:6"></div>
+</div>
+
+<main id="main">
+  <span id="top"></span>
+  <section class="hero" id="hero" data-section="hero"></section>
+
+  <section class="marquee" data-section="marquee" data-hdr="dark" aria-label="Announcements">
+    <div class="mq-track"><span data-edit="mq">HANDMADE IN BUKHARA ✦ FIVE MINUTES FROM SITORAI MOHI-KHOSA ✦ 925 STERLING SILVER ✦ FREE GIFT WRAPPING ✦ WORLDWIDE SHIPPING ✦ </span></div>
+  </section>
+
+  <section class="newin" id="newin" data-section="newin" data-hdr="light">
+    <div class="bar">
+      <h2 class="ttl" data-edit="ni-t">NEW IN</h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter"></div>
+      <div class="views" id="views" aria-label="Grid view"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="palace" id="palace" data-section="palace" data-hdr="light">
+    <div class="palace-media"><div class="media parallax" data-slot="palace"></div></div>
+    <div class="palace-txt">
+      <p class="kicker" data-edit="pal-k">THE INSPIRATION</p>
+      <h2 class="display" data-edit="pal-t">A palace like the stars and the moon</h2>
+      <p data-edit="pal-p1">Built between 1912 and 1918 for Alim Khan, the last Emir of Bukhara, Sitorai Mohi-Khosa joins Bukharan masters' carved ganch and mirrored halls with the ideas of European architects.</p>
+      <p data-edit="pal-p2">Every SITORA piece borrows from it: the eight-point star, the crescent, and the deep lapis of evening over the palace garden.</p>
+      <dl class="facts">
+        <div><dt data-count="1912">1912</dt><dd data-edit="f1">Construction begins</dd></div>
+        <div><dt data-count="925">925</dt><dd data-edit="f2">Sterling silver only</dd></div>
+        <div><dt data-count="4">4</dt><dd data-edit="f3">Km north of old Bukhara</dd></div>
+      </dl>
+      <a href="#visit" class="cta" data-edit="pal-c">VISIT US</a>
+    </div>
+  </section>
+
+  <section class="cats" data-section="categories" data-hdr="light">
+    <p class="kicker" data-edit="cat-k">SHOP BY CATEGORY</p>
+    <ul class="cat-list" id="catList"></ul>
+  </section>
+
+  <section class="visit" id="visit" data-section="visit" data-hdr="light">
+    <div class="visit-txt">
+      <p class="kicker" data-edit="v-k">VISIT THE BOUTIQUE</p>
+      <h2 class="display" data-edit="v-t">Five minutes from the palace gate</h2>
+      <dl class="info">
+        <div><dt>ADDRESS</dt><dd data-edit="v-addr">Sitorai Mohi-Khosa road, Bukhara, Uzbekistan</dd></div>
+        <div><dt>HOURS</dt><dd data-edit="v-hours">Every day · 9:00 — 19:00</dd></div>
+        <div><dt>PHONE · TELEGRAM</dt><dd data-edit="v-phone">+998 00 000 00 00</dd></div>
+        <div><dt>WE SPEAK</dt><dd data-edit="v-lang">English · Русский · O‘zbek</dd></div>
+      </dl>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sitorai+Mohi-Khosa+Palace+Bukhara">GET DIRECTIONS</a>
+    </div>
+    <div class="visit-map"><iframe title="Map to the boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sitorai+Mohi-Khosa+Palace,+Bukhara&amp;z=14&amp;output=embed"></iframe></div>
+  </section>
+
+  <section class="news" data-section="newsletter" data-hdr="light">
+    <h2 class="display" data-edit="n-t">Join the list</h2>
+    <p data-edit="n-p">New pieces, palace stories and private viewings. Once a month, never more.</p>
+    <form id="newsForm" novalidate>
+      <label class="field"><input type="email" required placeholder=" " id="newsEmail" autocomplete="email"><span>E-MAIL</span></label>
+      <label class="check"><input type="checkbox" required id="newsOk"><i></i><span>I have read and accept the privacy statement</span></label>
+      <button class="btn">SUBSCRIBE</button>
+      <p class="form-msg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="ftr" data-hdr="light">
+  <div class="ftr-cols">
+    <div><h4>HELP</h4><a href="#" data-soon="Shipping">SHIPPING</a><a href="#" data-soon="Tax-free shopping">TAX-FREE SHOPPING</a><a href="#" data-soon="Ring size guide">RING SIZE GUIDE</a><a href="#visit">CONTACT</a></div>
+    <div><h4>FOLLOW US</h4><a href="#" data-soon="Instagram">INSTAGRAM</a><a href="#" data-soon="Telegram">TELEGRAM</a><a href="#" data-soon="WhatsApp">WHATSAPP</a></div>
+    <div><h4>COMPANY</h4><a href="#palace">THE PALACE</a><a href="#" data-soon="Atelier">OUR ATELIER</a></div>
+    <div><h4>POLICIES</h4><a href="#" data-soon="Privacy">PRIVACY</a><a href="#" data-soon="Terms">TERMS OF PURCHASE</a></div>
+  </div>
+  <div class="ftr-bottom"><span>© <span id="yr"></span> <span data-brand>SITORA</span> · BUKHARA</span><label class="sel"><select data-currency aria-label="Currency"></select></label></div>
+  <div class="ftr-mark" data-brand aria-hidden="true">SITORA</div>
+</footer>
+
+<!-- BAG -->
+<aside class="bag" id="bag" aria-hidden="true" aria-label="Shopping bag">
+  <div class="bag-head"><span>BAG <b id="bagN">0</b></span><button class="x" data-close aria-label="Close bag"></button></div>
+  <div class="bag-list" id="bagList"></div>
+  <div class="bag-foot"><div class="row"><span>TOTAL</span><b id="bagTotal">0</b></div><p class="note">Gift wrapping included · Tax-free forms on request</p><button class="btn full" id="checkout">CONTINUE</button></div>
+</aside>
+
+<!-- QUICK VIEW -->
+<div class="qv" id="qv" aria-hidden="true">
+  <div class="qv-bg" data-close></div>
+  <div class="qv-box" role="dialog" aria-modal="true" aria-label="Product">
+    <button class="x" data-close aria-label="Close"></button>
+    <div class="qv-media" id="qvMedia"></div>
+    <div class="qv-info" id="qvInfo"></div>
+  </div>
+</div>
+
+<div class="cat-float" id="catFloat" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/studio.js"></script>
+</body>
+</html>
