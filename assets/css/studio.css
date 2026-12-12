@@ -123,3 +123,12 @@ body.img-edit .card-media .alt{opacity:0!important}
 body.img-edit .card-media .alt{pointer-events:none}
 @media (min-width:1100px){body.st-open{padding-right:384px}body.st-open .hdr{right:384px}body.st-open .dots{right:calc(384px + var(--pad))}}
 @media (max-width:600px){.st{left:8px;right:8px;top:auto;height:72vh;width:auto;bottom:8px;transform:translateY(calc(100% + 24px))}}
+/* in-panel confirm */
+.st-ask{position:absolute;inset:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px;animation:stf .25s}
+.st-ask>div{width:100%;background:#fff;border:1px solid var(--s-line);border-radius:12px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.st-ask p{font-size:12px;margin-bottom:14px}
+.st-ask span{display:flex;gap:8px;justify-content:flex-end}
+.st-ask button{height:32px;padding:0 14px;border:1px solid var(--s-line);border-radius:8px;font-size:10px;font-weight:500;letter-spacing:.08em}
+.st-ask .ok{background:#111;color:#fff;border-color:#111}
+.st-pop .st-in{margin:2px 0 4px}
+@keyframes stf{from{opacity:0}}

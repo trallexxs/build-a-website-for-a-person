@@ -126,7 +126,8 @@ document.addEventListener('click', e => {
   const pop = $('#stPop'); if (!pop || pop.hidden) return;
   const b = e.target.closest('.st-pop button');
   if (b?.dataset.up){ const slot = b.dataset.up; pickFile(src => { setImage(slot, src); A.toast('IMAGE UPDATED'); }); }
-  if (b?.dataset.url){ const u = prompt('Paste an image link (https://…)'); if (u && /^https?:\/\//.test(u.trim())) setImage(b.dataset.url, u.trim()); }
+  if (b?.dataset.url){ pop.innerHTML = `<p>PASTE IMAGE LINK</p><input class="st-in" id="stUrl" placeholder="https://…"><button data-go-url="${b.dataset.url}">USE THIS IMAGE</button>`; $('#stUrl').focus(); return; }
+  if (b?.dataset.goUrl){ const u = $('#stUrl').value.trim(); if (/^https?:\/\//.test(u)) setImage(b.dataset.goUrl, u); }
   if (b?.dataset.clr) b.dataset.clr.split(' ').forEach(s=>setImage(s, null));
   if (!e.target.closest('.st-pop') || b) pop.hidden = true;
 });
@@ -144,10 +145,10 @@ function bind(){
     if (set){ const k = set.dataset.set; S[k] = set.hasAttribute('data-num') ? +set.dataset.val : set.dataset.val; commit(STYLE_KEYS.includes(k) ? 'style' : 'all'); draw(); return; }
     const mv = t.closest('[data-mv]');
     if (mv){ const i = +mv.dataset.mv, j = i + +mv.dataset.d; [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; commit('style'); draw(); return; }
-    if (t.id === 'stClearText' && confirm('Restore all original text?')){ S.texts = {}; commit(); setTextMode(document.body.classList.contains('text-edit')); }
-    if (t.id === 'stClearImg' && confirm('Remove all uploaded images?')){ S.images = {}; commit(); }
+    if (t.id === 'stClearText') ask('Restore all original text?','RESTORE').then(ok=>{ if(!ok) return; A.S.texts = {}; commit(); setTextMode(document.body.classList.contains('text-edit')); });
+    if (t.id === 'stClearImg') ask('Remove all uploaded images?','REMOVE').then(ok=>{ if(ok){ A.S.images = {}; commit(); } });
     if (t.id === 'stAddP'){ ensureP(); S.products.push({id:'p'+Date.now().toString(36),name:'New piece',cat:'rings',type:'ring',price:100,tone:'sand',gem:'turq',tag:'NEW',desc:''}); commit(); draw(); $$('.st-prod').pop().open = true; }
-    const del = t.closest('[data-del]'); if (del && confirm('Delete this product?')){ ensureP(); S.products.splice(+del.dataset.del,1); commit(); draw(); }
+    const del = t.closest('[data-del]'); if (del) ask('Delete this product?','DELETE').then(ok=>{ if(!ok) return; ensureP(); A.S.products.splice(+del.dataset.del,1); commit(); draw(); });
   });
   st.addEventListener('input', e => {
     const t = e.target, S = A.S;
@@ -169,8 +170,9 @@ function bind(){
   $('#stExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(A.S,null,2)],{type:'application/json'})); a.download = 'site-config.json'; a.click(); URL.revokeObjectURL(a.href); A.toast('SAVED SITE-CONFIG.JSON'); };
   $('#stImp').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
     i.onchange = () => i.files[0]?.text().then(txt => { try { A.S = Object.assign(structuredClone(A.base), JSON.parse(txt)); commit(); draw(); A.toast('SETTINGS IMPORTED'); } catch (err) { A.toast('THAT FILE IS NOT A VALID CONFIG'); } }); i.click(); };
-  $('#stReset').onclick = () => { if (!confirm('Reset every change on this page?')) return; localStorage.removeItem('sitora.v1'); A.S = structuredClone(A.base); commit(); draw(); };
+  $('#stReset').onclick = () => ask('Reset every change on this page?','RESET').then(ok=>{ if(!ok) return; try{localStorage.removeItem('sitora.v1')}catch(e){} A.S = structuredClone(A.base); commit(); draw(); });
 }
+function ask(msg, ok='CONFIRM'){ return new Promise(res=>{ const d=document.createElement('div'); d.className='st-ask'; d.innerHTML=`<div><p>${esc(msg)}</p><span><button data-a="0">CANCEL</button><button data-a="1" class="ok">${ok}</button></span></div>`; $('#st').append(d); d.onclick=e=>{const b=e.target.closest('[data-a]'); if(!b&&e.target!==d) return; d.remove(); res(b?.dataset.a==='1');}; }); }
 const ensureP = () => { if (!A.S.products) A.S.products = structuredClone(A.PRODUCTS); };
 
 document.addEventListener('app:render', () => { if (document.body.classList.contains('text-edit')) setTextMode(true); });
