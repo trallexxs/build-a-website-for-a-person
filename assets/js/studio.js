@@ -46,7 +46,7 @@ function panel(){
       <ul class="st-secs">${S.order.map((id,i)=>`<li><label><input type="checkbox" data-sec="${id}" ${S.hidden.includes(id)?'':'checked'}>${SECTION_NAMES[id]||id}</label><span><button data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button data-mv="${i}" data-d="1" ${i<S.order.length-1?'':'disabled'} aria-label="Move down">↓</button></span></li>`).join('')}</ul>
       <button class="st-link" id="stClearText">Restore original text</button> <button class="st-link" id="stClearImg">Remove uploaded images</button>`,
     products: `<p class="st-h">PRODUCTS & PHOTOS</p><p class="st-p">Products, photos, stock, prices, translations and orders are managed in the Admin panel. Changes there appear here instantly.</p>
-      <a class="st-btn solid" href="admin.html" target="_blank" rel="noopener">OPEN ADMIN PANEL ↗</a>`
+      <a class="st-btn solid" href="admin.html">OPEN ADMIN PANEL →</a>`
   };
   return T[tab];
 }
@@ -55,7 +55,7 @@ function build(){
   const root = document.createElement('div');
   root.innerHTML = `<button class="st-fab" id="stFab" aria-label="Open Studio"><i></i>STUDIO</button>
   <aside class="st" id="st" aria-label="Studio">
-    <div class="st-top"><div><b>STUDIO</b><small>PAGE 01 · HOME</small></div><button class="st-x" id="stX" aria-label="Close Studio"></button></div>
+    <div class="st-top"><div><b>STUDIO</b><small>PAGE 01 · HOME</small></div><a class="st-adm" href="admin.html">ADMIN PANEL →</a><button class="st-x" id="stX" aria-label="Close Studio"></button></div>
     <nav class="st-tabs">${['pages','templates','style','content','products'].map(t=>`<button data-tab="${t}">${t.toUpperCase()}</button>`).join('')}</nav>
     <div class="st-body" id="stBody"></div>
     <div class="st-foot"><button id="stPrev">PREVIEW</button><button id="stExp">EXPORT</button><button id="stImp">IMPORT</button><button id="stReset">RESET</button></div>
@@ -108,7 +108,7 @@ document.addEventListener('click', e => {
   if (!slots.length) return;
   e.preventDefault(); e.stopPropagation();
   const pop = $('#stPop');
-  if (slots.some(m=>m.hasAttribute('data-prod')||m.closest('.card-media'))){ pop.innerHTML = `<p>PRODUCT PHOTOS</p><a class="st-pop-a" href="admin.html#products" target="_blank" rel="noopener">MANAGE IN ADMIN PANEL ↗</a>`; pop.hidden = false; pop.style.left = Math.min(e.clientX, innerWidth-232)+'px'; pop.style.top = Math.min(e.clientY, innerHeight-90)+'px'; return; }
+  if (slots.some(m=>m.hasAttribute('data-prod')||m.closest('.card-media'))){ pop.innerHTML = `<p>PRODUCT PHOTOS</p><a class="st-pop-a" href="admin.html#products">MANAGE IN ADMIN PANEL →</a>`; pop.hidden = false; pop.style.left = Math.min(e.clientX, innerWidth-232)+'px'; pop.style.top = Math.min(e.clientY, innerHeight-90)+'px'; return; }
   const _x = 0, name = s => s.classList.contains('alt') ? 'HOVER IMAGE' : 'IMAGE';
   pop.innerHTML = `<p>${slots.length>1?'PRODUCT IMAGES':'IMAGE'} · ${esc(slots[slots.length-1].dataset.slot)}</p>` +
     slots.reverse().map(s=>`<button data-up="${s.dataset.slot}">UPLOAD ${name(s)}</button>`).join('') +
