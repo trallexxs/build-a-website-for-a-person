@@ -5,37 +5,40 @@ if (new URLSearchParams(location.search).has('live')) return;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PAGES = [['01','Home','live'],['02','Collection','next'],['03','Product','next'],['04','The Palace — story','next'],['05','Visit & contact','next'],['06','Bag & checkout','next']];
-const SECTION_NAMES = {hero:'Hero',marquee:'Announcement strip',newin:'New in — products',palace:'Palace story',categories:'Categories',visit:'Visit & map',newsletter:'Newsletter'};
-const FONTS = [['Bodoni Moda','Didone — sharp, fashion'],['Cormorant Garamond','Garamond — soft, classic'],['Playfair Display','Playfair — warm contrast'],['Inter','Grotesk — modern, clean']];
-const THEMES = [['white','#ffffff','White'],['ivory','#f4efe7','Ivory'],['night','#0f0f10','Night']];
-const ACCENTS = ['#2c6b6e','#1b2a4a','#c9a45c','#9e3b2f','#111111'];
+const SECTION_NAMES = {hero:'Hero',marquee:'Welcome ribbons',newin:'New in — products',palace:'Palace story',categories:'Categories',visit:'Visit & map',newsletter:'Newsletter'};
+const FONTS = [['Fraunces','Soft, bold, a little playful'],['Gloock','High contrast, editorial'],['DM Serif Display','Warm, classic display'],['Playfair Display','Elegant, has Cyrillic']];
 const TYPES = ['ring','earrings','pendant','cuff','necklace','brooch','bangle'];
 const CATS = ['rings','earrings','necklaces','bracelets','gifts'];
 const TONES = ['sand','clay','ivory','rose','turq','lapis','ink'];
 let A, tab = sessionStorage.getItem('st.tab') || 'templates';
 
 const thumb = {
-  A:'<i class="b f"></i><i class="b f"></i><em></em>', B:'<i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i>', C:'<i class="c"></i><i class="c"></i><i class="c"></i><u></u>',
-  grand:'<b class="lg"></b><s></s>', compact:'<b class="sm"></b><s></s>',
-  clean:'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>', framed:'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>', editorial:'<i class="big"></i><i></i><i></i><i></i><i></i><i></i><i></i>'
+  A:'<i style="width:62%;aspect-ratio:1;right:-14%;top:-18%;border-radius:50%;background:#c0392b;box-shadow:inset 0 0 0 7px #e8a628"></i><i style="width:20%;aspect-ratio:1;left:42%;bottom:-9%;border-radius:50%;background:#1f6f6b"></i><i style="left:8%;top:28%;width:42%;height:9px;background:#c0392b"></i><i style="left:8%;top:44%;width:30%;height:9px;background:#2a1913"></i><i style="left:8%;top:60%;width:36%;height:9px;background:#1f6f6b"></i><i style="left:60%;top:46%;width:15%;height:22%;background:#fff;transform:rotate(-9deg);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></i>',
+  B:'<i style="width:40%;aspect-ratio:1;left:30%;top:10%;border-radius:50%;background:#c0392b;opacity:.2"></i><i style="left:28%;top:36%;width:44%;height:9px;background:#c0392b"></i><i style="left:34%;top:52%;width:32%;height:9px;background:#1f6f6b"></i><i style="left:4%;top:10%;width:13%;height:20%;background:#fff;transform:rotate(-10deg);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></i><i style="left:83%;top:8%;width:13%;height:20%;background:#fff;transform:rotate(9deg);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></i><i style="left:6%;top:62%;width:13%;height:20%;background:#fff;transform:rotate(7deg);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></i><i style="left:82%;top:64%;width:13%;height:20%;background:#fff;transform:rotate(-8deg);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></i>',
+  stitched:'<i style="left:5%;top:16%;width:26%;height:68%;background:#c0392b;border-radius:5px;outline:1px dashed rgba(255,255,255,.7);outline-offset:-3px"></i><i style="left:37%;top:16%;width:26%;height:68%;background:#e8a628;border-radius:5px;outline:1px dashed rgba(255,255,255,.7);outline-offset:-3px"></i><i style="left:69%;top:16%;width:26%;height:68%;background:#1f6f6b;border-radius:5px;outline:1px dashed rgba(255,255,255,.7);outline-offset:-3px"></i>',
+  arch:'<i style="left:5%;top:14%;width:26%;height:72%;background:#e9dcc6;border-radius:5px"></i><i style="left:37%;top:14%;width:26%;height:72%;background:#e9dcc6;border-radius:5px"></i><i style="left:69%;top:14%;width:26%;height:72%;background:#e9dcc6;border-radius:5px"></i><i style="left:9%;top:20%;width:18%;height:42%;background:#c0392b;border-radius:999px 999px 3px 3px"></i><i style="left:41%;top:20%;width:18%;height:42%;background:#e8a628;border-radius:999px 999px 3px 3px"></i><i style="left:73%;top:20%;width:18%;height:42%;background:#1f6f6b;border-radius:999px 999px 3px 3px"></i>',
+  clean:'<i style="left:5%;top:16%;width:26%;height:50%;background:#c0392b;border-radius:5px"></i><i style="left:37%;top:16%;width:26%;height:50%;background:#e8a628;border-radius:5px"></i><i style="left:69%;top:16%;width:26%;height:50%;background:#1f6f6b;border-radius:5px"></i><i style="left:5%;top:72%;width:18%;height:5px;background:#2a1913"></i><i style="left:37%;top:72%;width:18%;height:5px;background:#2a1913"></i><i style="left:69%;top:72%;width:18%;height:5px;background:#2a1913"></i>',
+  crossed:'<i style="left:-5%;right:-5%;top:38%;height:20%;background:#c0392b;transform:rotate(5deg)"></i><i style="left:-5%;right:-5%;top:38%;height:20%;background:#1f6f6b;transform:rotate(-6deg)"></i>',
+  single:'<i style="left:-5%;right:-5%;top:40%;height:20%;background:#1f6f6b;transform:rotate(-3deg)"></i>'
 };
-const opt = (key, val, name, note, kind) => `<button class="st-opt ${A.S[key]===val?'on':''}" data-set="${key}" data-val="${val}"><span class="th th-${kind} th-${val}">${thumb[val]}</span><span class="st-on"><b>${name}</b><small>${note}</small></span></button>`;
+const opt = (key, val, name, note, kind) => `<button class="st-opt ${A.S[key]===val?'on':''}" data-set="${key}" data-val="${val}"><span class="th th-sz th-${kind} th-${val}">${thumb[val]}</span><span class="st-on"><b>${name}</b><small>${note}</small></span></button>`;
 
 function panel(){
   const S = A.S;
   const T = {
     pages: `<a class="st-dir" href="variations.html"><b>DESIGN DIRECTIONS</b><span>5 original concepts · compare &amp; customise →</span></a><p class="st-h">PAGES</p><p class="st-p">We build the site one page at a time. Finish and approve each page before the next one starts.</p>
       <ol class="st-pages">${PAGES.map(p=>`<li class="${p[2]}"><span>${p[0]}</span><b>${p[1]}</b><em>${p[2]==='live'?'EDITING':'NEXT'}</em></li>`).join('')}</ol>`,
-    templates: `<a class="st-dir" href="variations.html"><b>DESIGN DIRECTIONS</b><span>5 original concepts · compare &amp; customise →</span></a><p class="st-h">HERO LAYOUT</p><div class="st-grid">${opt('template','A','Editorial','Full-screen slides','hero')}${opt('template','B','Mosaic','2 × 2 split, hover to open','hero')}${opt('template','C','Lookbook','Drag-to-scroll rail','hero')}</div>
-      <p class="st-h">HEADER</p><div class="st-grid two">${opt('header','grand','Grand wordmark','Huge logo, shrinks on scroll','hdr')}${opt('header','compact','Compact','Centred logo, solid on scroll','hdr')}</div>
-      <p class="st-h">PRODUCT GRID</p><div class="st-grid">${opt('grid','clean','Clean','Edge to edge','grid')}${opt('grid','framed','Framed','Cards with frames','grid')}${opt('grid','editorial','Editorial','First piece large','grid')}</div>
-      <p class="st-h">PRODUCTS PER ROW</p><div class="st-seg">${[2,3,4,6].map(n=>`<button data-set="cols" data-val="${n}" data-num class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>`,
-    style: `<p class="st-h">THEME</p><div class="st-seg">${THEMES.map(t=>`<button data-set="theme" data-val="${t[0]}" class="${S.theme===t[0]?'on':''}"><i class="sw" style="background:${t[1]}"></i>${t[2]}</button>`).join('')}</div>
-      <p class="st-h">ACCENT COLOUR</p><div class="st-sw">${ACCENTS.map(c=>`<button data-set="accent" data-val="${c}" class="${S.accent===c?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')}<label class="st-pick" title="Custom colour"><input type="color" data-input="accent" value="${S.accent}"><span>CUSTOM</span></label></div>
-      <p class="st-h">HEADLINE FONT</p><div class="st-list">${FONTS.map(f=>`<button data-set="display" data-val="${f[0]}" class="${S.display===f[0]?'on':''}"><b style="font-family:'${f[0]}'">Aa — ${S.brand}</b><small>${f[1]}</small></button>`).join('')}</div>
+    templates: `<a class="st-dir" href="variations.html"><b>DESIGN DIRECTIONS</b><span>5 original concepts · compare &amp; customise →</span></a><p class="st-h">HERO</p><div class="st-grid two">${opt('template','A','Medallions','Spinning suzani, 3 stickers','hero')}${opt('template','B','Sticker wall','Centred, 6 stickers to drag','hero')}</div>
+      <p class="st-h">PRODUCT CARDS</p><div class="st-grid">${opt('card','stitched','Stitched','Coloured, sewn edge','card')}${opt('card','arch','Iwan arch','Palace doorway frame','card')}${opt('card','clean','Clean','Colour tile, text below','card')}</div>
+      <p class="st-h">CARDS PER ROW</p><div class="st-seg">${[2,3,4].map(n=>`<button data-set="cols" data-val="${n}" data-num class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>
+      <p class="st-h">WELCOME RIBBONS</p><div class="st-grid two">${opt('ribbons','crossed','Crossed','Two ribbons, opposite ways','rb')}${opt('ribbons','single','Single','One calm ribbon','rb')}</div>`,
+    style: `<p class="st-h">PALETTE</p><div class="st-list">${Object.entries(A.PALETTES).map(([k,p])=>`<button data-set="palette" data-val="${k}" class="st-pal ${S.palette===k?'on':''}"><span>${[p.bg,p.a1,p.a2,p.a3].map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${p.name}</b></button>`).join('')}</div>
+      <p class="st-h">YOUR OWN COLOURS</p><div class="st-cols">${['a1','a2','a3'].map((k,i)=>`<label class="st-pick"><input type="color" data-input="${k}" value="${S[k]||A.PALETTES[S.palette]?.[k]||'#000000'}"><span>${['MAIN','SECOND','THIRD'][i]}</span></label>`).join('')}${S.a1||S.a2||S.a3?'<button class="st-link" data-set="palette" data-val="'+S.palette+'">Back to palette colours</button>':''}</div>
+      <p class="st-h">HEADLINE FONT</p><div class="st-list">${FONTS.map(f=>`<button data-set="display" data-val="${f[0]}" class="${S.display===f[0]?'on':''}"><b style="font-family:'${f[0]}'">Aa — ${esc(S.brand)}</b><small>${f[1]}</small></button>`).join('')}</div>
+      <p class="st-h">MOTION</p><div class="st-seg">${[[1,'Lively'],[0,'Still']].map(([v,n])=>`<button data-set="motion" data-val="${v}" data-num class="${((S.motion??1)!=0)===!!v?'on':''}">${n}</button>`).join('')}</div>
       <p class="st-h">BRAND NAME</p><input class="st-in" data-input="brand" value="${esc(S.brand)}" maxlength="18">
       <label class="st-range"><span>LOGO LETTER SPACING <output>${S.logoLs}</output></span><input type="range" min="-8" max="30" data-input="logoLs" data-num value="${S.logoLs}"></label>
-      <label class="st-range"><span>CORNER RADIUS <output>${S.radius}px</output></span><input type="range" min="0" max="24" data-input="radius" data-num value="${S.radius}"></label>
+      <label class="st-range"><span>CORNER RADIUS <output>${S.radius}px</output></span><input type="range" min="0" max="40" data-input="radius" data-num value="${S.radius}"></label>
       <p class="st-h">CURRENCY</p><div class="st-seg">${Object.keys(A.CUR).map(c=>`<button data-set="currency" data-val="${c}" class="${S.currency===c?'on':''}">${c}</button>`).join('')}</div>`,
     content: `<p class="st-h">LANGUAGE YOU ARE EDITING</p><div class="st-seg">${Object.entries(A.LANGS).map(([c,n])=>`<button data-lang="${c}" class="${A.lang===c?'on':''}">${n}</button>`).join('')}</div>
       <p class="st-p" style="margin-top:8px">Text you type is saved for this language only. The other languages keep their own text.</p>
@@ -75,17 +78,19 @@ function commit(kind){
   if (kind === 'style') A.applyStyle(); else A.renderAll();
   const s = $('#stSaved'); s.textContent = 'Saved ✓'; clearTimeout(savedT); savedT = setTimeout(()=>s.textContent='Changes save automatically in this browser', 1400);
 }
-const STYLE_KEYS = ['theme','accent','display','brand','logoLs','radius','header'];
+const STYLE_KEYS = ['palette','a1','a2','a3','display','brand','logoLs','radius','motion','ribbons'];
 
 /* ---------- text & image edit modes ---------- */
 function setTextMode(on){
+  const was = document.body.classList.contains('text-edit');
   document.body.classList.toggle('text-edit', on);
+  if (was !== on) A.applyTexts();
   $$('[data-edit]').forEach(el=>{ if (on){ try { el.contentEditable = 'plaintext-only'; } catch(e){ el.contentEditable = 'true'; } el.spellcheck = false; } else el.removeAttribute('contenteditable'); });
 }
 document.addEventListener('input', e => {
   const el = e.target.closest?.('[data-edit][contenteditable]'); if (!el) return;
   (A.S.texts[A.lang] ||= {})[el.dataset.edit] = el.innerText.replace(/\n$/,'');
-  if (el.dataset.edit === 'mq') $$('.mq-track span:not(:first-child)').forEach(s=>s.textContent = el.innerText);
+  if (el.closest('.mq-track')) $$('span:not(:first-child)', el.closest('.mq-track')).forEach(s=>s.textContent = el.innerText);
   A.save();
 });
 function pickFile(cb){
@@ -137,7 +142,7 @@ function bind(){
   st.addEventListener('click', e => {
     const t = e.target, S = A.S;
     const set = t.closest('[data-set]');
-    if (set){ const k = set.dataset.set; S[k] = set.hasAttribute('data-num') ? +set.dataset.val : set.dataset.val; commit(STYLE_KEYS.includes(k) ? 'style' : 'all'); draw(); return; }
+    if (set){ const k = set.dataset.set; S[k] = set.hasAttribute('data-num') ? +set.dataset.val : set.dataset.val; if (k === 'palette') S.a1 = S.a2 = S.a3 = ''; commit(STYLE_KEYS.includes(k) ? 'style' : 'all'); draw(); return; }
     const mv = t.closest('[data-mv]');
     if (mv){ const i = +mv.dataset.mv, j = i + +mv.dataset.d; [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; commit('style'); draw(); return; }
     if (t.id === 'stClearText') ask('Restore all original text?','RESTORE').then(ok=>{ if(!ok) return; A.S.texts = {}; commit(); setTextMode(document.body.classList.contains('text-edit')); });
@@ -149,7 +154,7 @@ function bind(){
     const t = e.target, S = A.S;
     if (t.dataset.input){ const k = t.dataset.input; S[k] = t.hasAttribute('data-num') ? +t.value : t.value; if (k === 'brand' && !t.value.trim()) return;
       const o = t.closest('label')?.querySelector('output'); if (o) o.textContent = t.value + (k === 'radius' ? 'px' : '');
-      commit('style'); if (k === 'accent') $$('.st-sw button').forEach(b=>b.classList.remove('on')); }
+      commit('style'); }
   });
   st.addEventListener('change', e => {
     const t = e.target, S = A.S;

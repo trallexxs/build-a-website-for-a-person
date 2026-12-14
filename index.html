@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SITORA — Jewellery of Bukhara</title>
-<meta name="claude:search" content="An editorial, monochrome jewellery boutique website for a Bukhara shop, with full-screen hero slides, a product grid, quick view, bag and search. A built-in Studio panel switches templates, colours and fonts and edits text, images and products in place. Fashion-retail lookbook style.">
-<meta name="description" content="Handmade silver jewellery from Bukhara, steps from the Sitorai Mohi-Khosa summer palace.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l4 9.5 9.5-3.5-3.5 9 3.5 9-9.5-3.5-4 9.5-4-9.5-9.5 3.5 3.5-9-3.5-9 9.5 3.5z' fill='%23111'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A colourful, playful jewellery shop website for a Bukhara boutique, in a suzani-embroidery style: spinning suzani medallions, draggable product stickers, stitched product cards, a multilingual welcome ribbon, quick view, bag and messenger checkout. A built-in Studio panel switches layouts, palettes and fonts and edits text and images in place.">
+<meta name="description" content="Handmade silver jewellery from Bukhara, near the Sitorai Mohi-Khosa summer palace.">
+<meta name="theme-color" content="#f6eee2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='10' fill='%23c0392b'/%3E%3Ccircle r='6' fill='%23f6eee2'/%3E%3Ccircle r='3.4' fill='%23e8a628'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Gloock&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 </head>
@@ -18,20 +18,20 @@
 
 <!-- HEADER -->
 <header class="hdr" id="hdr">
-  <div class="hdr-l">
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-    <a href="#top" class="logo" data-brand aria-label="Home">SITORA</a>
+  <div class="hdr-in">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a href="#top" class="logo" data-brand aria-label="Home">sitora</a>
+    <nav class="hdr-nav" aria-label="Main">
+      <a href="#newin" data-i18n="nav.shop">Shop</a>
+      <a href="#palace" data-i18n="nav.story">Suzani story</a>
+      <a href="#visit" data-i18n="nav.visit">Visit us</a>
+    </nav>
+    <div class="hdr-r">
+      <button class="ico" id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <div class="langs" role="group" aria-label="Language"></div>
+      <button class="bag-btn" id="bagOpen" aria-label="Open bag"><span data-i18n="bagbtn">Bag</span><b class="bag-count" id="bagCount">0</b></button>
+    </div>
   </div>
-  <nav class="hdr-r" aria-label="Utility">
-    <button class="search-trigger" id="searchOpen"><span data-i18n="search">SEARCH</span></button>
-    <a href="#" class="hlink" data-soon="Log in" data-i18n="login">LOG IN</a>
-    <a href="#visit" class="hlink" data-i18n="help">HELP</a>
-    <div class="langs" role="group" aria-label="Language"></div>
-    <button class="bag-btn" id="bagOpen" aria-label="Open bag">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span class="bag-count" id="bagCount">0</span>
-    </button>
-  </nav>
 </header>
 
 <!-- MENU DRAWER -->
@@ -48,8 +48,6 @@
     <a href="#newin" data-filter="necklaces" data-i18n="cat.necklaces">NECKLACES</a>
     <a href="#newin" data-filter="bracelets" data-i18n="cat.bracelets">BRACELETS</a>
     <a href="#newin" data-filter="gifts" data-i18n="m.brooches">BROOCHES</a>
-    <span class="sep"></span>
-    <a href="#hero" class="em" data-i18n="m.coll">STAR &amp; MOON COLLECTION</a>
   </div>
   <div class="menu-panel" data-panel="s">
     <a href="#newin" data-filter="gifts" data-i18n="m.giftedit">GIFT EDIT</a>
@@ -71,54 +69,77 @@
 <!-- SEARCH -->
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="Search">
   <button class="x" data-close aria-label="Close search"></button>
-  <label class="search-field"><input id="q" type="search" placeholder="WHAT ARE YOU LOOKING FOR?" data-i18n-ph="q.ph" autocomplete="off"></label>
+  <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="What are you looking for?" data-i18n-ph="q.ph" autocomplete="off"></label>
   <div class="search-tags"><span data-i18n="popular">POPULAR</span><button data-i18n="q.t1">STAR</button><button data-i18n="q.t2">MOON</button><button data-i18n="q.t3">LAPIS</button><button data-i18n="q.t4">TURQUOISE</button><button data-i18n="q.t5">EARRINGS</button></div>
-  <div class="grid g-clean search-res" id="qres" style="--cols:6"></div>
+  <div class="grid search-res" id="qres"></div>
 </div>
 
 <div class="draftbar" id="draftbar" hidden><span data-i18n="draft">YOU ARE SEEING UNPUBLISHED CHANGES</span><a href="?live" data-i18n="draft.live">VIEW PUBLISHED VERSION</a></div>
 <main id="main">
   <span id="top"></span>
-  <section class="hero" id="hero" data-section="hero"></section>
 
-  <section class="marquee" data-section="marquee" data-hdr="dark" aria-label="Announcements">
-    <div class="mq-track"><span data-edit="mq">HANDMADE IN BUKHARA ✦ FIVE MINUTES FROM SITORAI MOHI-KHOSA ✦ 925 STERLING SILVER ✦ FREE GIFT WRAPPING ✦ WORLDWIDE SHIPPING ✦ </span></div>
+  <!-- HERO -->
+  <section class="hero" id="hero" data-section="hero">
+    <div class="meds" aria-hidden="true">
+      <div class="med m1" data-depth="18"><div class="md-rot"><div class="med-spin"></div></div></div>
+      <div class="med m2" data-depth="-28"><div class="md-rot"><div class="med-spin"></div></div></div>
+      <div class="med m3" data-depth="40"><div class="md-rot"><div class="med-spin"></div></div></div>
+    </div>
+    <div class="stickers" id="stickers"></div>
+    <div class="hero-txt">
+      <p class="kicker" data-edit="h-k">Sitorai Mohi-Xosa · Bukhara</p>
+      <h1 class="h1"><span class="c1 split" data-edit="h-1">Bukhara,</span><br><span class="c2 split" data-edit="h-2">worn</span> <span class="c3 split" data-edit="h-3">by you.</span></h1>
+      <p class="lead" data-edit="h-p">Silver, turquoise and coral in the colours of the palace suzani: pomegranate, saffron and garden green.</p>
+      <div class="hero-cta"><a class="btn" href="#newin" data-edit="h-c">Shop the bazaar</a><a class="btn ghost" href="#visit" data-edit="h-c2">Find the boutique</a></div>
+      <p class="hint" aria-hidden="true" data-i18n="hint">Drag the stickers · click a medallion</p>
+    </div>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bdg" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#bdg" textLength="278" lengthAdjust="spacingAndGlyphs" data-i18n="badge">HANDMADE IN BUKHARA ✺ 925 SILVER ✺ TURQUOISE ✺</textPath></text></svg><b>✺</b></div>
+      </section>
+
+  <!-- RIBBONS -->
+  <section class="ribbons" data-section="marquee" aria-label="Welcome">
+    <div class="rb rb1"><div class="mq-track"><span data-edit="mq">Xush kelibsiz ✺ Добро пожаловать ✺ Welcome ✺ Bienvenue ✺ Willkommen ✺ ようこそ ✺ 欢迎 ✺ Hoş geldiniz ✺ Benvenuti ✺ 환영합니다 ✺ </span></div></div>
+    <div class="rb rb2"><div class="mq-track rev"><span data-edit="mq2">Handmade in Bukhara ✺ 925 sterling silver ✺ Free gift wrapping ✺ Tax-free on request ✺ Worldwide shipping ✺ </span></div></div>
   </section>
 
-  <section class="newin" id="newin" data-section="newin" data-hdr="light">
-    <div class="bar">
-      <h2 class="ttl" data-edit="ni-t">NEW IN</h2>
-      <div class="filters" id="filters" role="toolbar" aria-label="Filter"></div>
-      <div class="views" id="views" aria-label="Grid view"></div>
+  <!-- PRODUCTS -->
+  <section class="newin" id="newin" data-section="newin">
+    <div class="sec-head">
+      <h2 class="h2"><span data-edit="ni-t">Fresh from the</span> <i data-edit="ni-t2">bazaar</i></h2>
+      <div class="views" id="views" aria-label="Cards per row"></div>
     </div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter"></div>
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="palace" id="palace" data-section="palace" data-hdr="light">
-    <div class="palace-media"><div class="media parallax" data-slot="palace"></div></div>
+  <!-- STORY -->
+  <section class="palace" id="palace" data-section="palace">
+    <div class="spinner" id="spinner" aria-label="Spin the medallion" role="img"><div class="med-spin" id="bigMed"></div><span class="spin-hint" data-i18n="spin">Drag to spin</span></div>
     <div class="palace-txt">
-      <p class="kicker" data-edit="pal-k">THE INSPIRATION</p>
-      <h2 class="display" data-edit="pal-t">A palace like the stars and the moon</h2>
-      <p data-edit="pal-p1">Built between 1912 and 1918 for Alim Khan, the last Emir of Bukhara, Sitorai Mohi-Khosa joins Bukharan masters' carved ganch and mirrored halls with the ideas of European architects.</p>
-      <p data-edit="pal-p2">Every SITORA piece borrows from it: the eight-point star, the crescent, and the deep lapis of evening over the palace garden.</p>
+      <p class="kicker" data-edit="pal-k">The suzani room</p>
+      <h2 class="h2" data-edit="pal-t">The palace keeps a hall of suzani: embroidery stitched for years, for one wedding.</h2>
+      <p data-edit="pal-p1">Sitorai Mohi-Xosa, the summer palace of the last Emir of Bukhara, was built between 1912 and 1918. Today its rooms hold suzani, ceramics and the Emir's mirrored halls.</p>
+      <p data-edit="pal-p2">We borrow its colours and its patience. Every bead is set by hand, and every piece is finished in Bukhara.</p>
       <dl class="facts">
-        <div><dt data-count="1912">1912</dt><dd data-edit="f1">Construction begins</dd></div>
-        <div><dt data-count="925">925</dt><dd data-edit="f2">Sterling silver only</dd></div>
-        <div><dt data-count="4">4</dt><dd data-edit="f3">Km north of old Bukhara</dd></div>
+        <div class="f k1"><dt data-count="1912">1912</dt><dd data-edit="f1">Palace begun</dd></div>
+        <div class="f k2"><dt data-count="925">925</dt><dd data-edit="f2">Sterling silver</dd></div>
+        <div class="f k3"><dt data-count="4">4</dt><dd data-edit="f3">Km from old Bukhara</dd></div>
       </dl>
-      <a href="#visit" class="cta" data-edit="pal-c">VISIT US</a>
     </div>
   </section>
 
-  <section class="cats" data-section="categories" data-hdr="light">
-    <p class="kicker" data-edit="cat-k">SHOP BY CATEGORY</p>
+  <!-- CATEGORIES -->
+  <section class="cats" data-section="categories">
+    <p class="kicker" data-edit="cat-k">Shop by craft</p>
     <ul class="cat-list" id="catList"></ul>
   </section>
 
-  <section class="visit" id="visit" data-section="visit" data-hdr="light">
-    <div class="visit-txt">
-      <p class="kicker" data-edit="v-k">VISIT THE BOUTIQUE</p>
-      <h2 class="display" data-edit="v-t">Five minutes from the palace gate</h2>
+  <!-- VISIT -->
+  <section class="visit" id="visit" data-section="visit">
+    <div class="visit-card">
+      <p class="kicker" data-edit="v-k">Visit the boutique</p>
+      <h2 class="h2" data-edit="v-t">Come say salom: we pour the tea.</h2>
+      <p class="open-now" id="openNow"></p>
       <dl class="info">
         <div><dt data-i18n="v.addr">ADDRESS</dt><dd data-edit="v-addr">Sitorai Mohi-Khosa road, Bukhara, Uzbekistan</dd></div>
         <div><dt data-i18n="v.hours">HOURS</dt><dd data-edit="v-hours">Every day · 9:00 — 19:00</dd></div>
@@ -127,30 +148,37 @@
       </dl>
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sitorai+Mohi-Khosa+Palace+Bukhara" data-i18n="directions">GET DIRECTIONS</a>
     </div>
-    <div class="visit-map"><iframe title="Map to the boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sitorai+Mohi-Khosa+Palace,+Bukhara&amp;z=14&amp;output=embed"></iframe></div>
+    <div class="visit-map"><iframe title="Map to the boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sitorai+Mohi-Khosa+Palace,+Bukhara&amp;z=14&amp;output=embed"></iframe><span class="pin" aria-hidden="true">✺</span></div>
   </section>
 
-  <section class="news" data-section="newsletter" data-hdr="light">
-    <h2 class="display" data-edit="n-t">Join the list</h2>
-    <p data-edit="n-p">New pieces, palace stories and private viewings. Once a month, never more.</p>
-    <form id="newsForm" novalidate>
-      <label class="field"><input type="email" required placeholder=" " id="newsEmail" autocomplete="email"><span data-i18n="email">E-MAIL</span></label>
-      <label class="check"><input type="checkbox" required id="newsOk"><i></i><span data-i18n="privacy">I have read and accept the privacy statement</span></label>
-      <button class="btn" data-i18n="subscribe">SUBSCRIBE</button>
-      <p class="form-msg" aria-live="polite"></p>
-    </form>
+  <!-- NEWSLETTER -->
+  <section class="news" data-section="newsletter">
+    <div class="postcard">
+      <div class="pc-l">
+        <h2 class="h2" data-edit="n-t">Get a postcard from Bukhara</h2>
+        <p data-edit="n-p">New pieces, palace stories and bazaar news. Once a month, never more.</p>
+      </div>
+      <form class="pc-r" id="newsForm" novalidate>
+        <div class="stamp" aria-hidden="true"><div class="med-spin"></div><span>UZ · 925</span></div>
+        <label class="field"><input type="email" required placeholder=" " id="newsEmail" autocomplete="email"><span data-i18n="email">E-MAIL</span></label>
+        <label class="check"><input type="checkbox" required id="newsOk"><i></i><span data-i18n="privacy">I have read and accept the privacy statement</span></label>
+        <button class="btn" data-i18n="subscribe">SUBSCRIBE</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 </main>
 
-<footer class="ftr" data-hdr="light">
+<footer class="ftr">
+  <div class="ikat" aria-hidden="true"></div>
   <div class="ftr-cols">
     <div><h4 data-i18n="f.help">HELP</h4><a href="#" data-soon="Shipping" data-i18n="f.ship">SHIPPING</a><a href="#" data-soon="Tax-free shopping" data-i18n="f.tax">TAX-FREE SHOPPING</a><a href="#" data-soon="Ring size guide" data-i18n="f.ring">RING SIZE GUIDE</a><a href="#visit" data-i18n="f.contact">CONTACT</a></div>
     <div><h4 data-i18n="f.follow">FOLLOW US</h4><a href="#" data-soon="Instagram">INSTAGRAM</a><a href="#" data-soon="Telegram">TELEGRAM</a><a href="#" data-soon="WhatsApp">WHATSAPP</a></div>
     <div><h4 data-i18n="f.company">COMPANY</h4><a href="#palace" data-i18n="f.palace">THE PALACE</a><a href="#" data-soon="Atelier" data-i18n="f.atelier">OUR ATELIER</a></div>
     <div><h4 data-i18n="f.policies">POLICIES</h4><a href="#" data-soon="Privacy" data-i18n="f.privacy">PRIVACY</a><a href="#" data-soon="Terms" data-i18n="f.terms">TERMS OF PURCHASE</a></div>
   </div>
-  <div class="ftr-bottom"><span>© <span id="yr"></span> <span data-brand>SITORA</span> · BUKHARA</span><label class="sel"><select data-currency aria-label="Currency"></select></label></div>
-  <div class="ftr-mark" data-brand aria-hidden="true">SITORA</div>
+  <div class="ftr-mark" data-brand aria-hidden="true">sitora</div>
+  <div class="ftr-bottom"><span>© <span id="yr"></span> <span data-brand>sitora</span> · Bukhara</span><label class="sel"><select data-currency aria-label="Currency"></select></label></div>
 </footer>
 
 <!-- BAG -->
@@ -160,7 +188,7 @@
   <div class="bag-foot"><div class="row"><span data-i18n="total">TOTAL</span><b id="bagTotal">0</b></div><p class="note" data-i18n="bag.note">Gift wrapping included · Tax-free forms on request</p><button class="btn full" id="checkout" data-i18n="continue">CONTINUE</button></div>
   <form class="co" id="co" novalidate>
     <button type="button" class="co-back" id="coBack" data-i18n="co.back">BACK TO BAG</button>
-    <h3 class="display" data-i18n="co.title">SEND YOUR ORDER</h3>
+    <h3 class="h3" data-i18n="co.title">SEND YOUR ORDER</h3>
     <p class="note" data-i18n="co.p">We reserve the pieces for you and confirm your order in the chat. Pay at the boutique or by payment link.</p>
     <label class="field"><input id="coName" required placeholder=" " autocomplete="name"><span data-i18n="co.name">YOUR NAME</span></label>
     <label class="field"><input id="coWhen" placeholder=" "><span data-i18n="co.when">WHEN WILL YOU VISIT? / HOTEL</span></label>
