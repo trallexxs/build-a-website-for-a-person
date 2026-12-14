@@ -24,9 +24,9 @@ const opt = (key, val, name, note, kind) => `<button class="st-opt ${A.S[key]===
 function panel(){
   const S = A.S;
   const T = {
-    pages: `<p class="st-h">PAGES</p><p class="st-p">We build the site one page at a time. Finish and approve each page before the next one starts.</p>
+    pages: `<a class="st-dir" href="variations.html"><b>DESIGN DIRECTIONS</b><span>5 original concepts · compare &amp; customise →</span></a><p class="st-h">PAGES</p><p class="st-p">We build the site one page at a time. Finish and approve each page before the next one starts.</p>
       <ol class="st-pages">${PAGES.map(p=>`<li class="${p[2]}"><span>${p[0]}</span><b>${p[1]}</b><em>${p[2]==='live'?'EDITING':'NEXT'}</em></li>`).join('')}</ol>`,
-    templates: `<p class="st-h">HERO LAYOUT</p><div class="st-grid">${opt('template','A','Editorial','Full-screen slides','hero')}${opt('template','B','Mosaic','2 × 2 split, hover to open','hero')}${opt('template','C','Lookbook','Drag-to-scroll rail','hero')}</div>
+    templates: `<a class="st-dir" href="variations.html"><b>DESIGN DIRECTIONS</b><span>5 original concepts · compare &amp; customise →</span></a><p class="st-h">HERO LAYOUT</p><div class="st-grid">${opt('template','A','Editorial','Full-screen slides','hero')}${opt('template','B','Mosaic','2 × 2 split, hover to open','hero')}${opt('template','C','Lookbook','Drag-to-scroll rail','hero')}</div>
       <p class="st-h">HEADER</p><div class="st-grid two">${opt('header','grand','Grand wordmark','Huge logo, shrinks on scroll','hdr')}${opt('header','compact','Compact','Centred logo, solid on scroll','hdr')}</div>
       <p class="st-h">PRODUCT GRID</p><div class="st-grid">${opt('grid','clean','Clean','Edge to edge','grid')}${opt('grid','framed','Framed','Cards with frames','grid')}${opt('grid','editorial','Editorial','First piece large','grid')}</div>
       <p class="st-h">PRODUCTS PER ROW</p><div class="st-seg">${[2,3,4,6].map(n=>`<button data-set="cols" data-val="${n}" data-num class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>`,

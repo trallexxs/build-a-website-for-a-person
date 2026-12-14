@@ -136,3 +136,5 @@ body.img-edit .card-media .alt{pointer-events:none}
 .st-pop-a{display:block;padding:9px 8px;border-radius:6px;font-size:10.5px;letter-spacing:.06em;color:#111;text-decoration:none}.st-pop-a:hover{background:#f3f3f3}
 body.lock .st-fab{opacity:0;pointer-events:none}
 .st-adm{margin-left:auto;margin-right:10px;height:28px;display:flex;align-items:center;padding:0 12px;border-radius:14px;background:#111;color:#fff!important;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-decoration:none}.st-adm:hover{background:#333}
+
+.st-dir{display:grid;gap:4px;margin:0 0 22px;padding:16px 18px;background:#111;color:#fff;text-decoration:none;border-radius:4px;transition:background .2s}.st-dir:hover{background:#2c6b6e}.st-dir b{font:500 11px Inter,sans-serif;letter-spacing:.18em}.st-dir span{font-size:11.5px;opacity:.75}
