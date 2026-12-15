@@ -68,9 +68,10 @@ function side(){
   $('#pubBtn').textContent = d ? 'Publish changes' : 'Publish';
 }
 function go(v){
-  view = ['overview','products','media','orders','activity','settings'].includes(v) ? v : 'overview';
+  view = V[v] ? v : 'overview';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === view));
-  $('#title').textContent = {overview:'Overview', products:'Products', media:'Photos', orders:'Orders', activity:'Activity log', settings:'Settings'}[view];
+  $('#title').textContent = TITLES[view] || view;
+  document.body.dataset.view = view;
   $('.side').classList.remove('open'); sel.clear(); render();
 }
 function render(){ $('#view').innerHTML = V[view](); after[view]?.(); side(); }
@@ -78,7 +79,7 @@ addEventListener('hashchange', () => go(location.hash.slice(1)));
 $('#menuB').onclick = () => $('.side').classList.toggle('open');
 
 /* ---------- views ---------- */
-const V = {}, after = {};
+const V = {}, after = {}, TITLES = {overview:'Overview', products:'Products', media:'Photos', orders:'Orders', activity:'Activity log', settings:'Settings'};
 V.overview = () => {
   const P = D.cat.products, live = P.filter(p => p.status !== 'draft' && p.status !== 'hidden');
   const now = Date.now(), d30 = now - 30*864e5, paid = D.orders.filter(o => ['paid','done'].includes(o.status));
@@ -200,12 +201,7 @@ after.activity = () => {
 };
 
 V.settings = () => { const s = D.cat.shop, g = D.pub;
-  return `<div class="card"><h2>Shop contacts <small>where orders from the website are sent</small></h2><div class="f">
-    <label>WhatsApp number <span class="hint">with country code, e.g. +998 90 123 45 67</span><input id="sWa" value="${esc(s.whatsapp)}" inputmode="tel"></label>
-    <label>Telegram username <span class="hint">e.g. @sitora_bukhara</span><input id="sTg" value="${esc(s.telegram)}"></label>
-    <label>Contact e-mail<input id="sEm" type="email" value="${esc(s.email)}"></label>
-    <label>Low stock warning at <span class="hint">pieces left</span><input id="sLow" type="number" min="0" value="${esc(s.lowStock)}"></label></div>
-    <div class="m-act" style="margin-top:14px"><button class="b dark" id="saveShop">Save contacts</button></div></div>
+  return `<div class="card"><h2>Shop contacts</h2><p style="color:var(--mut);font-size:13px">WhatsApp, Telegram, Instagram, opening hours and the map are now in <a href="#boutique" style="text-decoration:underline">Boutique</a>.</p></div>
   <div class="card"><h2>Publishing to GitHub <small>${g.token ? 'connected' : 'not connected'}</small></h2>
     <div class="note"><ol><li>On GitHub, open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> and create a token.</li><li>Give it access to <b>only the website repository</b>, with <b>Contents: Read and write</b>.</li><li>Paste it below. It is stored only in this browser and is sent only to GitHub.</li></ol></div>
     <div class="f three" style="margin-top:14px"><label>Owner<input id="gOwner" value="${esc(g.owner)}" placeholder="your-github-name"></label><label>Repository<input id="gRepo" value="${esc(g.repo)}" placeholder="sitora-bukhara"></label><label>Branch<input id="gBr" value="${esc(g.branch||'main')}"></label>
@@ -218,7 +214,6 @@ V.settings = () => { const s = D.cat.shop, g = D.pub;
     <div class="m-act" style="justify-content:flex-start"><button class="b" id="bkOut">Download backup</button><button class="b" id="bkIn">Restore from backup</button><button class="b red" id="resetDemo" style="margin-left:auto">Reset to demo products</button></div></div>`;
 };
 after.settings = () => {
-  $('#saveShop').onclick = async () => { const s = D.cat.shop; Object.assign(s, {whatsapp:$('#sWa').value.trim(), telegram:$('#sTg').value.trim(), email:$('#sEm').value.trim(), lowStock:Math.max(0, +$('#sLow').value || 0)}); await saveCat('Updated shop contacts'); toast('Contacts saved'); };
   const readGh = () => ({owner:$('#gOwner').value.trim(), repo:$('#gRepo').value.trim(), branch:$('#gBr').value.trim() || 'main', token:$('#gTok').value.trim()});
   $('#saveGh').onclick = async () => { D.pub = {...D.pub, ...readGh()}; await St.set('pub', D.pub); await log('Updated publishing settings'); toast('Publishing settings saved'); render(); };
   $('#testGh').onclick = async () => { const g = readGh(); try { const r = await ghReq(g, ''); toast(r?.permissions?.push ? `Connected to ${r.full_name} ✓` : 'Connected, but this token cannot write. Allow “Contents: Read and write”.', !r?.permissions?.push); } catch (e) { toast(e.message, 1); } };
@@ -258,10 +253,12 @@ function edit(id){
       <div class="card"><h2>Translations</h2><div class="tabs" id="tl">${XL.map(l => `<button data-tl="${l}" class="${tl===l?'on':''}">${LANGS[l]}${!W.tr?.[l]?.name?'<i>•</i>':''}</button>`).join('')}</div>
         <div class="f"><label class="w">Name (${LANGS[tl]})<input data-t="name" value="${esc(W.tr?.[tl]?.name||'')}" placeholder="${esc(W.name)}"></label><label class="w">Description (${LANGS[tl]})<textarea data-t="desc" rows="3" placeholder="${esc(W.desc||'')}">${esc(W.tr?.[tl]?.desc||'')}</textarea></label></div>
         <p style="color:var(--mut);font-size:12px;margin-top:8px">Empty fields fall back to English.</p></div>
-      <div class="card"><h2>Drawing shown when there is no photo</h2><div class="f three">
+      <div class="card"><h2>How it looks in the shop</h2><div class="f three">
         <label>Shape<select data-k="type">${TYPES.map(c => `<option ${W.type===c?'selected':''}>${c}</option>`).join('')}</select></label>
-        <label>Background<select data-k="tone">${TONES.map(c => `<option ${W.tone===c?'selected':''}>${c}</option>`).join('')}</select></label>
-        <label>Stone colour<select data-k="gem">${GEMS.map(c => `<option ${W.gem===c?'selected':''}>${c}</option>`).join('')}</select></label></div></div>
+        <label>Card colour<select data-k="k">${[['','Automatic'],['k1','Main colour'],['k2','Second colour'],['k3','Third colour']].map(([v,n]) => `<option value="${v}" ${(W.k||'')===v?'selected':''}>${n}</option>`).join('')}</select></label>
+        <label>Stone colour<select data-k="gem">${GEMS.map(c => `<option ${W.gem===c?'selected':''}>${c}</option>`).join('')}</select></label>
+        <label class="sw w" style="margin-top:6px"><input type="checkbox" data-k="sticker" ${W.sticker?'checked':''}><i></i>Show as a sticker on the opening screen <span class="hint">up to 3 (6 on the sticker wall); the rest are filled automatically</span></label></div>
+        <p class="hint" style="margin-top:8px">Shape and stone colour are used for the drawing shown until you add a photo.</p></div>
     </div>
     <div class="d-foot">${W._new ? '' : '<button class="b red" id="delP">Delete</button><button class="b" id="dupP">Duplicate</button>'}<span class="sp"></span><button class="b" data-x>Cancel</button><button class="b dark" id="saveP">${W._new ? 'Create product' : 'Save changes'}</button></div>`;
     bindEd();
@@ -464,6 +461,9 @@ document.addEventListener('change', async e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('#modal').classList.contains('open')) closeM(); else if ($('#drawer').classList.contains('open')) closeD(); } });
 addEventListener('beforeunload', e => { if (W) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- hook for the Site views (admin-site.js) ---------- */
+window.ADM = {V, after, TITLES, D, $, $$, esc, toast, saveCat, log, confirmBox, render, go, get view(){ return view; }};
 
 /* ---------- start ---------- */
 let started = false;

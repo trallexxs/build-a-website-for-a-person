@@ -28,7 +28,7 @@ let base = structuredClone(D), S = structuredClone(D), bag = [];
 const live = p => p.status !== 'draft' && p.status !== 'hidden';
 const prods = () => PRODUCTS.filter(live).sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
 const byId = id => PRODUCTS.find(p => p.id === id);
-const kOf = p => 'k' + (Math.max(0, PRODUCTS.indexOf(p)) % 3 + 1);
+const kOf = p => /^k[123]$/.test(p.k || '') ? p.k : 'k' + (Math.max(0, PRODUCTS.indexOf(p)) % 3 + 1);
 const L = window.I18N || {LANGS:{en:'English'}};
 let LANG = 'en';
 const t = (k, d) => (L[LANG] && L[LANG][k]) ?? (L.en && L.en[k]) ?? d ?? k;
@@ -99,7 +99,7 @@ function renderHero(){
   const h = $('#hero'), tp = S.template === 'B' ? 'B' : 'A';
   h.className = 'hero t' + tp;
   $$('.med-spin', h).forEach(m => { if (!m.firstChild) m.innerHTML = medal(); });
-  const pos = small() ? STK.m : STK[tp], list = prods().filter(p=>!soldOut(p)).slice(0, pos.length);
+  const pos = small() ? STK.m : STK[tp], list = [...prods().filter(p=>p.sticker), ...prods().filter(p=>!p.sticker)].filter(p=>!soldOut(p)).slice(0, pos.length);
   $('#stickers').innerHTML = list.map((p,i)=>`<div class="stk ${kOf(p)}" data-stk="${p.id}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--rz:${pos[i][2]}deg;--i:${i}" role="button" tabindex="0" aria-label="${esc(pn(p))}"><span class="stk-in">${media(p)}<span class="tg">${price(p.price)}</span><b>${esc(pn(p))}</b></span></div>`).join('');
   h.dataset.mode = small() ? 'm' : tp;
 }
@@ -173,15 +173,28 @@ function applyStyle(){
   $$('[data-currency]').forEach(sel=>{sel.innerHTML=Object.keys(CUR).map(c=>`<option ${c===S.currency?'selected':''}>${c}</option>`).join('')});
 }
 function renderAll(){
-  applyStyle(); renderHero(); renderGrid(); applyTexts(); applyImages(); renderBag(); observe(); onScroll();
+  applyStyle(); renderHero(); renderGrid(); applyTexts(); applyImages(); renderBag(); applyShop(); observe(); onScroll();
   const bm = $('#bigMed'); if (!bm.firstChild) bm.innerHTML = medal();
   document.dispatchEvent(new CustomEvent('app:render'));
 }
+function applyShop(){
+  const q = encodeURIComponent(SHOP.map || 'Sitorai Mohi-Khosa Palace, Bukhara');
+  const fr = $('.visit-map iframe'), src = `https://www.google.com/maps?q=${q}&z=${SHOP.zoom || 14}&output=embed`;
+  if (fr && fr.getAttribute('src') !== src) fr.setAttribute('src', src);
+  const dir = $('.visit-card a.btn[href*="maps"]'); if (dir) dir.href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  const links = {Instagram: SHOP.instagram && (/^https?:/.test(SHOP.instagram) ? SHOP.instagram : 'https://instagram.com/' + SHOP.instagram.replace(/^@/, '')),
+    Telegram: tgUser() && 'https://t.me/' + tgUser(), WhatsApp: waNum() && 'https://wa.me/' + waNum()};
+  $$('.ftr-cols a').forEach(a => { const k = a.dataset.net || a.dataset.soon; if (!(k in links)) return; a.dataset.net = k;
+    if (links[k]){ a.href = links[k]; a.target = '_blank'; a.rel = 'noopener'; delete a.dataset.soon; } else { a.href = '#'; a.removeAttribute('target'); a.dataset.soon = k; } });
+}
 function openNow(){
   const el = $('#openNow'); if (!el) return;
-  const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 60000), h = d.getHours() + d.getMinutes()/60, open = h >= 9 && h < 19; // Bukhara is UTC+5
+  const hm = v => { const m = /^(\d{1,2}):(\d{2})/.exec(v || ''); return m ? +m[1] + m[2]/60 : null; };
+  const o = SHOP.open || '09:00', c = SHOP.close || '19:00', ho = hm(o) ?? 9, hc = hm(c) ?? 19;
+  const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 60000), h = d.getHours() + d.getMinutes()/60; // Bukhara is UTC+5
+  const off = (SHOP.closedDays || []).includes(d.getDay()), open = !off && h >= ho && h < hc;
   el.classList.toggle('yes', open);
-  el.textContent = open ? t('open.yes','Open now · closes at 19:00') : t('open.no','Closed now · opens at 9:00');
+  el.textContent = open ? t('open.yes','Open now · closes at 19:00').replace(/\d{1,2}:\d{2}/, c) : t('open.no','Closed now · opens at 9:00').replace(/\d{1,2}:\d{2}/, o.replace(/^0/, ''));
 }
 
 /* ---------- bag ---------- */
@@ -459,10 +472,10 @@ async function boot(){
   try { const c = await window.Store.catalog({live: qs.has('live')}); PRODUCTS = await window.Store.resolve(c.products || []); SHOP = c.shop || {}; SOURCE = c.source; DIRTY = c.source === 'draft' && (c.updated||0) > (c.publishedAt||0); }
   catch (e) { PRODUCTS = window.Store ? structuredClone(window.Store.DEFAULT_PRODUCTS) : []; }
   bag = bag.filter(i => byId(i.id));
-  $('#draftbar').hidden = !DIRTY;
+  $('#draftbar').hidden = !DIRTY || qs.has('embed'); if (qs.has('embed')) document.body.classList.add('embed');
   bind(); renderAll();
   document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
-  window.App = Object.assign(window.App || {}, {get S(){return S}, set S(v){S=v}, base, D, get PRODUCTS(){return PRODUCTS}, CATS, CUR, PALETTES, save, renderAll, applyStyle, applyTexts, applyImages, renderGrid, renderHero, toast, art, prods, setLang, get lang(){return LANG}, get LANGS(){return L.LANGS}});
+  const api = {get S(){return S}, set S(v){S=v}, base, D, get PRODUCTS(){return PRODUCTS}, CATS, CUR, PALETTES, save, renderAll, applyStyle, applyTexts, applyImages, renderGrid, renderHero, toast, art, prods, setLang, get lang(){return LANG}, get SHOP(){return SHOP}, set SHOP(v){SHOP=v}, FONTW, kOf, openNow, get LANGS(){return L.LANGS}}; window.App = Object.defineProperties(window.App || {}, Object.getOwnPropertyDescriptors(api));
   document.dispatchEvent(new CustomEvent('app:ready'));
 }
 boot();
