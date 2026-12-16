@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SITORA Admin</title>
+<meta name="claude:search" content="Admin panel for a small jewellery boutique website: upload product photos, edit products, prices, stock and translations, record orders, review an activity log and publish changes. Clean black-and-white back-office dashboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M16 6l2.6 6.4L25 10l-2.4 6 2.4 6-6.4-2.4L16 26l-2.6-6.4L7 22l2.4-6L7 10l6.4 2.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Inter:wght@400;500;600&family=Fraunces:wght@800&family=Gloock&family=DM+Serif+Display&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="lock" id="lock">
+  <form class="lock-box" id="lockForm">
+    <div class="brand">SITORA</div>
+    <p class="lock-t" id="lockT">Admin</p>
+    <p class="lock-p" id="lockP">Enter your PIN</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" minlength="4" maxlength="12" placeholder="••••" aria-label="PIN">
+    <input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="12" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
+    <button class="b dark" id="lockBtn">Unlock</button>
+    <p class="lock-err" id="lockErr" role="alert"></p>
+    <a href="index.html" class="lock-back">← Back to the shop</a>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a href="index.html" class="brand" title="Open shop">SITORA<small>ADMIN</small></a>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-v="overview"><i>◰</i>Overview</a>
+      <a href="#products" data-v="products"><i>◇</i>Products <b id="nP"></b></a>
+      <a href="#media" data-v="media"><i>▣</i>Photos <b id="nM"></b></a>
+      <a href="#orders" data-v="orders"><i>≡</i>Orders <b id="nO"></b></a>
+      <a href="#activity" data-v="activity"><i>↻</i>Activity</a>
+      <span class="nav-h">Website</span>
+      <a href="#design" data-v="design"><i>✺</i>Design</a>
+      <a href="#texts" data-v="texts"><i>¶</i>Page text</a>
+      <a href="#boutique" data-v="boutique"><i>⌂</i>Boutique</a>
+      <span class="nav-h">Admin</span>
+      <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <div class="pubcard" id="pubcard"></div>
+      <button class="lnk" id="lockNow">Lock admin</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <button class="menu-b" id="menuB" aria-label="Menu">☰</button>
+      <h1 id="title">Overview</h1>
+      <div class="top-r">
+        <span class="saved" id="saved"></span>
+        <a class="b" href="index.html">← View shop</a>
+        <button class="b dark" id="pubBtn">Publish</button>
+      </div>
+    </header>
+    <section class="view" id="view"></section>
+  </main>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-bg" data-x></div><div class="drawer-box" id="drawerBox" role="dialog" aria-modal="true"></div></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-bg" data-mx></div><div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-site.js"></script>
+</body>
+</html>

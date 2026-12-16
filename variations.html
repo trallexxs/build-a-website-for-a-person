@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitora — Design directions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l4 9.5 9.5-3.5-3.5 9 3.5 9-9.5-3.5-4 9.5-4-9.5-9.5 3.5 3.5-9-3.5-9 9.5 3.5z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Gloock&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Italiana&family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/variations.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<clipPath id="a-pointed" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .2 .3 .12 .5 0 .7 .12 1 .2 1 .42V1Z"/></clipPath>
+<clipPath id="a-round" clipPathUnits="objectBoundingBox"><path d="M0 1V.375A.5 .375 0 0 1 1 .375V1Z"/></clipPath>
+<clipPath id="a-onion" clipPathUnits="objectBoundingBox"><path d="M0 1V.46C0 .31 .16 .26 .31 .2 .44 .15 .47 .08 .5 0 .53 .08 .56 .15 .69 .2 .84 .26 1 .31 1 .46V1Z"/></clipPath>
+<clipPath id="a-none" clipPathUnits="objectBoundingBox"><path d="M0 0H1V1H0Z"/></clipPath>
+</defs></svg>
+
+<header class="vbar">
+  <div class="vb-l"><b>SITORA</b><span>DESIGN DIRECTIONS</span></div>
+  <nav class="vtabs" id="tabs" aria-label="Directions"></nav>
+  <div class="vb-r">
+    <button id="cmpBtn" aria-pressed="false">COMPARE ALL</button>
+    <button id="cusBtn" aria-pressed="false">CUSTOMISE</button>
+    <a id="backShop" href="index.html">← SHOP</a>
+  </div>
+</header>
+
+<main id="stage"></main>
+
+<section id="grid" hidden aria-label="Compare all directions"><div class="g-in" id="gridIn"></div></section>
+
+<aside id="panel" aria-label="Customise this direction"></aside>
+
+<div class="pager"><button data-step="-1" aria-label="Previous direction">←</button><span id="pgn"></span><button data-step="1" aria-label="Next direction">→</button></div>
+<div class="vtoast" id="toast" role="status"></div>
+
+<script src="assets/js/variations.js"></script>
+</body>
+</html>
