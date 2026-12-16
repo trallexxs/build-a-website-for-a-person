@@ -1,7 +1,9 @@
 # SITORA — Jewellery of Bukhara
 
 Website for a jewellery boutique next to the **Sitorai Mohi-Khosa** summer palace in Bukhara.
-Editorial, monochrome, type-led style. Plain HTML/CSS/JS, no build step.
+Suzani style: bazaar colours, turning medallions, price stickers and stitched cards. Plain HTML/CSS/JS, no build step.
+
+Repository: https://github.com/trallexxs/build-a-website-for-a-person
 
 ## Run it
 Open `index.html` through any static server (for example GitHub Pages, Netlify, or `python3 -m http.server`).
@@ -12,9 +14,9 @@ A **STUDIO** button sits in the bottom-left corner (shortcut: Ctrl/⌘ + E).
 | Tab | What you can change |
 |---|---|
 | Pages | Build plan, one page at a time |
-| Templates | Hero layout (Editorial / Mosaic / Lookbook), header, product grid, products per row |
-| Style | Theme, accent colour, headline font, brand name, logo spacing, corner radius, currency |
-| Content | Edit any text directly on the page, replace any image, show/hide and reorder sections |
+| Templates | Opening screen (Medallions / Sticker wall), product cards (Stitched / Iwan arch / Clean), cards per row, welcome ribbons; link to Design Directions (`variations.html`) |
+| Style | Palette (4) or your own three colours, headline font, motion, brand name, logo spacing, corner radius, currency |
+| Content | Edit any text directly on the page, show/hide and reorder sections |
 | Products | Link to the Admin panel |
 
 Changes are saved in your browser. **Export** downloads `site-config.json`; put that file next to `index.html`
@@ -33,7 +35,11 @@ Open `/admin.html`, create a PIN, then:
 - **Photos** — every uploaded photo with size, where it is used and whether it is published.
 - **Orders** — visitors send orders to WhatsApp or Telegram with a reference (SIT-XXXXX). Record them here; *Paid* takes pieces out of stock, *Cancelled* puts them back.
 - **Activity** — every change, with time.
-- **Settings** — WhatsApp / Telegram for checkout, GitHub publishing, PIN, backup and restore.
+- **Website → Design** — everything in Studio's Templates and Style tabs, plus sections (show, hide, reorder), beside a live preview (desktop / phone, EN / RU / UZ).
+- **Website → Page text** — every text on the page in English, Russian and Uzbek, with search and reset; clicking a field finds it in the preview.
+- **Website → Boutique** — opening hours and closed days (drive the "Open now" badge), map place and zoom, WhatsApp, Telegram, Instagram, e-mail.
+- Each product can also choose its card colour and be pinned as a sticker on the opening screen.
+- **Settings** — GitHub publishing, PIN, backup and restore.
 
 Changes are drafts on your computer until you press **Publish**: photos go to `uploads/`, products to `data/catalog.json`,
 the Studio design to `site-config.json`, all committed to this repository with your GitHub token.
@@ -43,7 +49,8 @@ the Studio design to `site-config.json`, all committed to this repository with y
 - `assets/css/style.css` — site design
 - `assets/js/app.js` — products, drawings, interactions
 - `assets/css/studio.css`, `assets/js/studio.js` — the Studio editor
-- `admin.html`, `assets/css/admin.css`, `assets/js/admin.js` — the Admin panel
+- `admin.html`, `assets/css/admin.css`, `assets/js/admin.js` — the Admin panel; `assets/js/admin-site.js` — its Website views
+- `variations.html`, `assets/css/variations.css`, `assets/js/variations.js` — the five design directions
 - `assets/js/store.js` — shared product/photo storage and publishing format
 - `assets/js/i18n.js` — translations
 
