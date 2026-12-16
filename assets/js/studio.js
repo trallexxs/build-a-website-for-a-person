@@ -1,7 +1,11 @@
-/* SITORA Studio — pick templates and edit the page by hand. Hidden with ?live in the URL. */
+/* SITORA Studio — pick templates and edit the page by hand.
+   Shown only to the owner: on a device where the admin PIN was set, after opening the site once with ?studio,
+   or on a local/preview address. Visitors never see it. ?live hides it, ?embed is the admin's preview. */
 (() => {
 'use strict';
-{ const q = new URLSearchParams(location.search); if (q.has('live') || q.has('embed')) return; }
+{ const q = new URLSearchParams(location.search), h = location.hostname; if (q.has('live') || q.has('embed')) return;
+  let owner = false; try { if (q.has('studio')) localStorage.setItem('sitora.owner', '1'); owner = localStorage.getItem('sitora.owner') === '1' || !!localStorage.getItem('sitora.pin'); } catch (e) {}
+  if (!owner && !/^(localhost|127\.0\.0\.1|)$/.test(h) && !/claude/.test(h)) return; }
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PAGES = [['01','Home','live'],['02','Collection','next'],['03','Product','next'],['04','The Palace — story','next'],['05','Visit & contact','next'],['06','Bag & checkout','next']];

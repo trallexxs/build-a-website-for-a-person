@@ -20,7 +20,8 @@ A **STUDIO** button sits in the bottom-left corner (shortcut: Ctrl/⌘ + E).
 | Products | Link to the Admin panel |
 
 Changes are saved in your browser. **Export** downloads `site-config.json`; put that file next to `index.html`
-in this repo and every visitor sees your design. Add `?live` to the URL to hide the Studio.
+in this repo and every visitor sees your design.
+Visitors never see the Studio: it appears only on a device where you created the admin PIN, or after you open the site once with `?studio` at the end of the address. Add `?live` to hide it again on your own device.
 
 ## Languages
 English, Русский and O‘zbekcha. Visitors switch in the header or the menu; the site also picks the visitor's browser language.
